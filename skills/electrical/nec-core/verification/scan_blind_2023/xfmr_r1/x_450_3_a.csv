@@ -1,0 +1,6 @@
+Location Limitations,Transformer Rated Impedance,Primary over 1000 Volts: Circuit Breaker^4,Primary over 1000 Volts: Fuse Rating,Secondary Protection^2 Over 1000 Volts: Circuit Breaker^4,Secondary Protection^2 Over 1000 Volts: Fuse Rating,Secondary Protection^2 1000 Volts or Less: Circuit Breaker or Fuse Rating
+Any location,Not more than 6%,600%^1,300%^1,300%^1,250%^1,125%^1
+Any location,More than 6% and not more than 10%,400%^1,300%^1,250%^1,225%^1,125%^1
+Supervised locations only^3,Any,300%^1,250%^1,Not required,Not required,Not required
+Supervised locations only^3,Not more than 6%,600%,300%,300%^5,250%^5,250%^5
+Supervised locations only^3,More than 6% and not more than 10%,400%,300%,250%^5,225%^5,250%^5

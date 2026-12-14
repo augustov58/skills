@@ -1,0 +1,10 @@
+hp,v115,v208,v230,xcheck
+1/2,58.8,32.5,29.4,from_scan_r1+r2_ok
+3/4,82.8,45.8,41.4,from_scan_r1+r2_ok
+1,96,53,48,from_scan_r1+r2_ok
+1-1/2,120,66,60,from_scan_r1+r2_ok
+2,144,80,72,from_scan_r1+r2_ok
+3,204,113,102,from_scan_r1+r2_ok
+5,336,186,168,from_scan_r1+r2_ok
+7-1/2,480,265,240,from_scan_r1+r2_ok
+10,1000,332,300,from_scan_r1+r2_ok

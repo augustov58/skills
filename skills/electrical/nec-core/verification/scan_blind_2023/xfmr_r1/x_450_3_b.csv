@@ -1,0 +1,3 @@
+Protection Method,Primary Protection: Currents of 9 Amperes or More,Primary Protection: Currents Less Than 9 Amperes,Primary Protection: Currents Less Than 2 Amperes,Secondary Protection^2: Currents of 9 Amperes or More,Secondary Protection^2: Currents Less Than 9 Amperes
+Primary only protection,125%^1,167%,300%,Not required,Not required
+Primary and secondary protection,250%^3,250%^3,250%^3,125%^1,167%

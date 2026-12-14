@@ -1,0 +1,7 @@
+size_awg,a_separate_cu,a_separate_al,b_within_enclosure_cu,b_within_enclosure_al,c_beyond_enclosure_cu,c_beyond_enclosure_al
+18,7,,25,,7,
+16,10,,40,,10,
+14,(Note 1),,100,,45,
+12,(Note 1),(Note 1),120,100,60,45
+10,(Note 1),(Note 1),160,140,90,75
+Larger than 10,(Note 1),(Note 1),(Note 2),(Note 2),(Note 3),(Note 3)

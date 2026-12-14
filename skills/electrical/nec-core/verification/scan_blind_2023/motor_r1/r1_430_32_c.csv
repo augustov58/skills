@@ -1,0 +1,4 @@
+condition,percent
+Motors with marked service factor 1.15 or greater,140%
+Motors with a marked temperature rise 40°C or less,140%
+All other motors,130%

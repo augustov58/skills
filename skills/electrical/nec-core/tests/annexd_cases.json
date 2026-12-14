@@ -1,0 +1,624 @@
+{
+  "_meta": {
+    "edition": 2023,
+    "what": "Informative Annex D worked examples as an independent answer key. Every value is what the Annex prints (transcript line or scan page), not a recomputation. Where the Annex's own arithmetic or method looks inconsistent the value is kept as printed and the case carries a flag.",
+    "transcript": "NEC 2023 (Corrected).md, Annex D at lines 45513-46869",
+    "scan": "NEC 2023 Searchable (Marked up).pdf; table images read at 300-600 dpi on 2026-12-12: pages 838 (D1(b)), 841 (D3(a)), 847 (D7 table), 849 (D11, D12), 850 (D13); page 186 (Table 310.12(A)) read for comparison with the D7 table",
+    "printed_pages": "70-834 to 70-847",
+    "keys": "results: quantity -> {value, unit, line | scan_page, cites (sections the Annex cites for that step)}. table_values: every table value the Annex quotes, with a kind the tests know how to check against data/2023 (kind not_in_data = table not loaded). capability: existing feeder engine, a parallel feature (motor, xfmr, taps, grounding), or not planned."
+  },
+  "cases": [
+    {
+      "id": "D1(a)", "title": "One-family dwelling, standard calculation", "lines": [45529, 45589],
+      "exercises": ["dwelling load calculation (220 Part III)", "branch-circuit count", "service/feeder current", "neutral load (220.61)"],
+      "capability": "not planned: Article 220 load calculation", "drivable": "inputs complete for a 220 load-calc tool",
+      "given": {"floor_area_ft2": 1500, "range_kw": 12, "dryer_kw": 5.5, "dryer_v": 240, "system": "120/240 V 1-phase 3-wire", "small_appliance_circuits": 2, "laundry_circuits": 1, "kw_equals_kva": true},
+      "results": {
+        "general_lighting_va": {"value": 4500, "unit": "VA", "line": 45535, "cites": ["Table 220.42(A)"]},
+        "general_lighting_a": {"value": 38, "unit": "A", "line": 45539, "cites": ["210.11(A)"]},
+        "lighting_circuits": {"value": "three 15-A or two 20-A 2-wire", "line": 45541, "cites": ["210.11(A)"]},
+        "total_lighting_sa_laundry_va": {"value": 9000, "unit": "VA", "line": 45557, "cites": ["220.40"]},
+        "first_3000_va": {"value": 3000, "unit": "VA", "line": 45559, "cites": ["Table 220.45"]},
+        "remainder_35pct_va": {"value": 2100, "unit": "VA", "line": 45561, "cites": ["Table 220.45"]},
+        "net_lighting_va": {"value": 5100, "unit": "VA", "line": 45563, "cites": []},
+        "range_va": {"value": 8000, "unit": "VA", "line": 45565, "cites": ["Table 220.55"]},
+        "dryer_va": {"value": 5500, "unit": "VA", "line": 45567, "cites": ["Table 220.54"]},
+        "net_calculated_va": {"value": 18600, "unit": "VA", "line": 45569, "cites": ["220.40"]},
+        "feeder_a": {"value": 78, "unit": "A", "line": 45573, "cites": []},
+        "minimum_service_a": {"value": 100, "unit": "A", "line": 45575, "cites": ["230.42(B)", "230.79"]},
+        "neutral_range_va": {"value": 5600, "unit": "VA", "line": 45581, "cites": ["220.61"]},
+        "neutral_dryer_va": {"value": 3850, "unit": "VA", "line": 45583, "cites": ["220.61"]},
+        "neutral_total_va": {"value": 14550, "unit": "VA", "line": 45585, "cites": []},
+        "neutral_a": {"value": 61, "unit": "A", "line": 45589, "cites": []}
+      },
+      "table_values": [
+        {"kind": "not_in_data", "table": "Table 220.42(A)", "what": "dwelling unit load 3 VA/ft2", "line": 45535},
+        {"kind": "not_in_data", "table": "Table 220.45", "what": "first 3000 VA at 100%, remainder to 120,000 VA at 35%", "line": 45561},
+        {"kind": "not_in_data", "table": "Table 220.55", "what": "Column C, one 12 kW range = 8000 VA", "line": 45565},
+        {"kind": "not_in_data", "table": "Table 220.54", "what": "dryer 5500 VA", "line": 45567}
+      ],
+      "flags": []
+    },
+    {
+      "id": "D1(b)", "title": "One-family dwelling, D1(a) plus room air conditioners, disposer and dishwasher", "lines": [45591, 45603], "scan_pages": [838],
+      "exercises": ["per-line current tally with motor loads (430, 440.33)", "service rating"],
+      "capability": "not planned: Article 220 load calculation (service-rating step is Table 240.6(A), checked below)", "drivable": "inputs complete",
+      "given": {"base": "D1(a), 78 A per line, 61 A neutral", "ac_230v_a": 6, "ac_115v_a": 12, "disposer_115v_a": 8, "dishwasher_120v_a": 10, "neutral_rule": "larger of the two 120-V appliances for unbalance (footnote, line 45595)"},
+      "results": {
+        "line_a_total_a": {"value": 99, "unit": "A", "scan_page": 838, "cites": ["440.33"], "rows": {"D1(a)": 78, "230-V AC": 6, "115-V AC / 120-V dishwasher": 12, "disposer": 0, "25% largest motor": 3}},
+        "neutral_total_a": {"value": 84, "unit": "A", "scan_page": 838, "cites": ["440.33"], "rows": {"D1(a)": 61, "230-V AC": 0, "115-V AC / 120-V dishwasher": 12, "disposer": 8, "25% largest motor": 3}},
+        "line_b_total_a": {"value": 104, "unit": "A", "scan_page": 838, "cites": ["440.33"], "rows": {"D1(a)": 78, "230-V AC": 6, "115-V AC / 120-V dishwasher": 10, "disposer": 8, "25% largest motor": 2}},
+        "service_rating_a": {"value": 110, "unit": "A", "line": 45603, "cites": []}
+      },
+      "table_values": [
+        {"kind": "next_std", "table": "240.6(A)", "amps": 104, "value": 110, "line": 45603, "note": "Annex rates the service at 110 A for 104 A; it does not cite 240.6"}
+      ],
+      "flags": []
+    },
+    {
+      "id": "D2(a)", "title": "One-family dwelling, optional calculation, heating larger than A/C", "lines": [45605, 45679],
+      "exercises": ["optional dwelling calculation (220.82)", "neutral load (220.61)"],
+      "capability": "not planned: Article 220 load calculation", "drivable": "inputs complete",
+      "given": {"floor_area_ft2": 1500, "range_kw": 12, "water_heater_kw": 2.5, "dishwasher_kw": 1.2, "space_heat_kw": 9, "space_heat_rooms": 5, "dryer_kw": 5, "ac_a": 6, "ac_v": 230, "kw_equals_kva": true},
+      "results": {
+        "ac_kva": {"value": 1.38, "unit": "kVA", "line": 45613, "cites": []},
+        "ac_omitted": {"value": "1.38 kVA < 40% of 9 kVA heat, omitted", "line": 45615, "cites": ["220.82(C)"]},
+        "general_load_va": {"value": 29700, "unit": "VA", "line": 45633, "cites": ["220.82(B)"]},
+        "first_10kva_va": {"value": 10000, "unit": "VA", "line": 45637, "cites": ["220.82(B)"]},
+        "remainder_40pct_va": {"value": 7880, "unit": "VA", "line": 45639, "cites": ["220.82(B)"]},
+        "general_after_demand_va": {"value": 17880, "unit": "VA", "line": 45641, "cites": []},
+        "heat_40pct_va": {"value": 3600, "unit": "VA", "line": 45643, "cites": ["220.82(C)"]},
+        "total_va": {"value": 21480, "unit": "VA", "line": 45645, "cites": []},
+        "service_a": {"value": 90, "unit": "A", "line": 45651, "cites": []},
+        "minimum_service_a": {"value": 100, "unit": "A", "line": 45653, "cites": ["230.42", "230.79"]},
+        "neutral_subtotal_va": {"value": 5100, "unit": "VA", "line": 45667, "cites": ["220.61"]},
+        "neutral_range_va": {"value": 5600, "unit": "VA", "line": 45669, "cites": ["220.61"]},
+        "neutral_dryer_va": {"value": 3500, "unit": "VA", "line": 45671, "cites": ["220.61"]},
+        "neutral_dishwasher_va": {"value": 1200, "unit": "VA", "line": 45673, "cites": []},
+        "neutral_total_va": {"value": 15400, "unit": "VA", "line": 45675, "cites": []},
+        "neutral_a": {"value": 64, "unit": "A", "line": 45679, "cites": []}
+      },
+      "table_values": [],
+      "flags": ["minor: A/C kVA uses 230 V here (line 45613) but D2(b) uses 240 V for 230-V units (line 45691); preamble line 45519 says nominal 240 V is used"]
+    },
+    {
+      "id": "D2(b)", "title": "One-family dwelling, optional calculation, A/C larger than heating", "lines": [45681, 45765],
+      "exercises": ["optional dwelling calculation (220.82)", "neutral load with cooking-unit demand (Table 220.55)"],
+      "capability": "not planned: Article 220 load calculation", "drivable": "inputs complete",
+      "given": {"floor_area_ft2": 1500, "small_appliance_circuits": 2, "laundry_circuits": 1, "wall_ovens_kw": [4, 4], "cooktop_kw": 5.1, "water_heater_kw": 4.5, "dishwasher_kw": 1.2, "washer_dryer_kw": 5, "ac_units": 6, "ac_a_each": 7, "ac_v": 230, "bath_heater_kw": 1.5, "ovens_on_one_circuit": true},
+      "results": {
+        "ac_a": {"value": 42, "unit": "A", "line": 45689, "cites": []},
+        "ac_kva": {"value": 10.08, "unit": "kVA", "line": 45691, "cites": []},
+        "general_load_va": {"value": 32800, "unit": "VA", "line": 45719, "cites": []},
+        "remainder_40pct_va": {"value": 9120, "unit": "VA", "line": 45723, "cites": []},
+        "general_after_demand_va": {"value": 19120, "unit": "VA", "line": 45725, "cites": []},
+        "total_va": {"value": 29200, "unit": "VA", "line": 45729, "cites": ["220.82(C)"]},
+        "service_a": {"value": 122, "unit": "A", "line": 45733, "cites": []},
+        "cooking_demand_kva": {"value": 7.2, "unit": "kVA", "line": 45751, "cites": ["Table 220.55"]},
+        "neutral_cooking_va": {"value": 5040, "unit": "VA", "line": 45755, "cites": ["220.61"]},
+        "neutral_washer_dryer_va": {"value": 3500, "unit": "VA", "line": 45757, "cites": ["220.61"]},
+        "neutral_total_va": {"value": 14840, "unit": "VA", "line": 45761, "cites": []},
+        "neutral_a": {"value": 62, "unit": "A", "line": 45765, "cites": []}
+      },
+      "table_values": [{"kind": "not_in_data", "table": "Table 220.55", "what": "55% demand for 13.1 kVA of cooking units", "line": 45751}],
+      "flags": []
+    },
+    {
+      "id": "D2(c)", "title": "One-family dwelling, optional calculation with heat pump", "lines": [45767, 45825],
+      "exercises": ["optional dwelling calculation (220.82) with heat pump and supplementary heat", "service rating"],
+      "capability": "not planned: Article 220 load calculation (service-rating step is Table 240.6(A), checked below)", "drivable": "inputs complete",
+      "given": {"floor_area_ft2": 2000, "range_kw": 12, "water_heater_kw": 4.5, "dishwasher_kw": 1.2, "dryer_kw": 5, "heat_pump_a": 24, "heat_pump_tons": 2.5, "backup_heat_kw": 15, "system": "120/240 V 1-phase"},
+      "results": {
+        "heat_pump_kva": {"value": 5.76, "unit": "kVA", "line": 45775, "cites": ["220.82(C)"]},
+        "general_load_va": {"value": 33200, "unit": "VA", "line": 45795, "cites": []},
+        "remainder_40pct_va": {"value": 9280, "unit": "VA", "line": 45799, "cites": []},
+        "general_after_demand_va": {"value": 19280, "unit": "VA", "line": 45801, "cites": []},
+        "heat_pump_plus_supplementary_kva": {"value": 15.51, "unit": "kVA", "line": 45809, "cites": ["220.82(C)"]},
+        "total_va": {"value": 34790, "unit": "VA", "line": 45819, "cites": []},
+        "service_a": {"value": 145, "unit": "A", "line": 45823, "cites": []},
+        "service_rating_a": {"value": 150, "unit": "A", "line": 45825, "cites": []}
+      },
+      "table_values": [{"kind": "next_std", "table": "240.6(A)", "amps": 145, "value": 150, "line": 45825}],
+      "flags": []
+    },
+    {
+      "id": "D3", "title": "Store building, 120/240 V single-phase", "lines": [45827, 45921],
+      "exercises": ["commercial load calculation (220.40, 220.47, Table 220.42(A))", "feeder OCPD sizing (215.3)", "feeder conductor sizing at 75C"],
+      "capability": "load calc not planned; feeder OCPD and conductor from the Annex's own VA subtotals = existing feeder engine", "drivable": "yes for the feeder step",
+      "given": {"area_ft2": 4800, "show_window_ft": 30, "duplex_receptacles": 80, "system": "120/240 V 1-phase 3-wire", "voltage": 240, "phases": 1, "actual_lighting_va": 7000, "lighting_continuous": true, "outside_sign_va": 1200, "termination_c": 75, "material": "cu",
+                "noncontinuous_va": 12200, "continuous_needing_125pct_va": 7200, "continuous_125pct_already_included_va": 9120},
+      "results": {
+        "receptacle_va": {"value": 14400, "unit": "VA", "line": 45839, "cites": ["220.47"]},
+        "receptacle_after_demand_va": {"value": 12200, "unit": "VA", "line": 45845, "cites": ["220.47"]},
+        "general_lighting_va": {"value": 9120, "unit": "VA", "line": 45851, "cites": ["Table 220.42(A)"]},
+        "show_window_va": {"value": 6000, "unit": "VA", "line": 45855, "cites": ["220.14(G)"]},
+        "sign_va": {"value": 1200, "unit": "VA", "line": 45857, "cites": ["220.14(F)"]},
+        "continuous_subtotal_va": {"value": 16320, "unit": "VA", "line": 45859, "cites": []},
+        "total_load_va": {"value": 28520, "unit": "VA", "line": 45863, "cites": []},
+        "lighting_branch_a_3wire": {"value": 36.45, "unit": "A", "line": 45873, "cites": ["210.11(B)"]},
+        "lighting_branch_a_2wire": {"value": 72.92, "unit": "A", "line": 45875, "cites": []},
+        "show_window_branch_a_3wire": {"value": 31.25, "unit": "A", "line": 45883, "cites": []},
+        "show_window_branch_a_2wire": {"value": 62.5, "unit": "A", "line": 45885, "cites": []},
+        "receptacle_branch_a_3wire": {"value": 60, "unit": "A", "line": 45895, "cites": []},
+        "receptacle_branch_a_2wire": {"value": 120, "unit": "A", "line": 45897, "cites": []},
+        "continuous_at_125pct_va": {"value": 9000, "unit": "VA", "line": 45907, "cites": ["215.3"]},
+        "ocpd_basis_va": {"value": 30320, "unit": "VA", "line": 45911, "cites": ["215.3", "230.90"]},
+        "ocpd_basis_a": {"value": 126, "unit": "A", "line": 45913, "cites": []},
+        "ocpd_a": {"value": 150, "unit": "A", "line": 45915, "cites": ["240.6"]},
+        "conductor": {"value": "1", "unit": "AWG Cu", "line": 45921, "cites": ["215.3", "Table 310.16", "75C terminations"]}
+      },
+      "table_values": [
+        {"kind": "next_std", "table": "240.6(A)", "amps": 126, "value": 150, "line": 45915},
+        {"kind": "min_size", "table": "310.16", "amps": 126, "material": "cu", "temp": 75, "value": "1", "line": 45921},
+        {"kind": "not_in_data", "table": "Table 220.42(A)", "what": "store 1.9 VA/ft2, includes 125% for continuous load", "line": 45851},
+        {"kind": "not_in_data", "table": "220.47 / Table 220.47", "what": "receptacles first 10 kVA at 100%, remainder 50%", "line": 45843}
+      ],
+      "flags": ["trivial: 8750/240 = 36.458 printed 36.45 (line 45873)", "trivial: conductor cited to 215.3 (the OCPD rule) at line 45921; the conductor rule is 215.2(A)(1)"]
+    },
+    {
+      "id": "D3(a)", "title": "Industrial feeders in a common raceway, 480Y/277 V", "lines": [45923, 45989], "scan_pages": [841],
+      "exercises": ["load calculation with welders (630.11) and motors (430.24)", "feeder OCPD sizing (215.3, 240.6)", "conductor: termination (75C) vs conditions of use (90C, ambient correction, more than 3 CCC)", "240.4(B) next size up", "100%-rated option", "neutral sizing (220.61, 215.2(B))", "EGC (Table 250.122)"],
+      "capability": "load calc not planned; feeder OCPD, conductor, derating and EGC = existing feeder engine; neutral sizing not in engine (table-level check only)", "drivable": "yes for the feeder step",
+      "given": {"system": "480Y/277 V 3-phase 4-wire", "voltage": 480, "phases": 3, "feeders_in_raceway": 2, "raceway_run_ft": 150, "ambient_c": 35, "termination_c": 75, "insulation": "XHHW-2", "material": "cu (inferred: the Annex quotes 195 A for 2/0 at 90C, the copper column)",
+                "ccc_in_raceway": 8, "neutrals_counted_as_ccc": "yes, discharge lighting is nonlinear (310.15(E)(3))",
+                "per_building_loads": {"lighting_va_277v_discharge": 11600, "receptacles_125v_20a": 22, "air_compressor_hp_460v_3ph": 5, "grinder_hp_460v_3ph": 1.5, "welders_ac_transformer": {"count": 3, "nameplate_a": 23, "volts": 480, "duty_cycle_pct": 60}, "process_dryers": {"count": 3, "kw_each": 15, "volts": 480, "continuous": true}},
+                "continuous_va": 56600, "noncontinuous_va": 38900,
+                "alt_case": {"ambient_c": 30, "neutrals_in_feeders": false, "ccc_in_raceway": 6, "note": "line 45977: normal corridor temperature and lighting served locally, so no neutrals; the 6 CCC (2 feeders x 3 phases) is inferred from the Annex dividing by 0.8"}},
+      "results": {
+        "receptacle_va": {"value": 3960, "unit": "VA", "scan_page": 841, "cites": ["220.47"]},
+        "welder_each_va": {"value": 8610, "unit": "VA", "scan_page": 841, "cites": ["630.11(A)", "Table 630.11(A)"]},
+        "welders_all_va": {"value": 24500, "unit": "VA", "scan_page": 841, "cites": ["630.11(B)"]},
+        "noncontinuous_subtotal_va": {"value": 28500, "unit": "VA", "scan_page": 841, "cites": []},
+        "air_compressor_va": {"value": 6310, "unit": "VA", "scan_page": 841, "cites": ["430.24", "Table 430.250"]},
+        "grinder_va": {"value": 2490, "unit": "VA", "scan_page": 841, "cites": ["430.24", "Table 430.250"]},
+        "largest_motor_25pct_va": {"value": 1580, "unit": "VA", "scan_page": 841, "cites": ["430.24"]},
+        "motor_subtotal_va": {"value": 10400, "unit": "VA", "scan_page": 841, "cites": ["430.24"]},
+        "noncontinuous_for_calc_va": {"value": 38900, "unit": "VA", "scan_page": 841, "cites": ["430.24"]},
+        "continuous_va": {"value": 56600, "unit": "VA", "scan_page": 841, "cites": []},
+        "actual_load_va": {"value": 95500, "unit": "VA", "scan_page": 841, "cites": []},
+        "actual_load_a_as_printed": {"value": 119, "unit": "A", "scan_page": 841, "cites": [], "note": "printed as [99,000 VA / (480 V x sqrt3) = 119 A]; see flags"},
+        "continuous_extra_25pct_va": {"value": 14200, "unit": "VA", "scan_page": 841, "cites": ["215.3"]},
+        "ocpd_basis_va": {"value": 109700, "unit": "VA", "scan_page": 841, "cites": ["215.3"]},
+        "ocpd_min_a": {"value": 132, "unit": "A", "line": 45955, "cites": ["215.3"]},
+        "ocpd_a": {"value": 150, "unit": "A", "line": 45957, "cites": ["240.6"]},
+        "ocpd_100pct_a": {"value": 125, "unit": "A", "line": 45959, "cites": ["215.3 Exception"]},
+        "conductor_termination": {"value": "1/0", "unit": "AWG", "line": 45965, "cites": ["110.14(C)", "215.2(A)", "Table 310.16 75C"]},
+        "raceway_required_va": {"value": 142000, "unit": "VA", "line": 45969, "cites": ["310.15(C)(1)", "Table 310.15(B)(1)(1)"]},
+        "raceway_required_a": {"value": 171, "unit": "A", "line": 45975, "cites": []},
+        "conductor_raceway": {"value": "2/0", "unit": "AWG", "line": 45977, "cites": ["310.15(E)(3)", "Table 310.16 90C"]},
+        "conductor": {"value": "2/0", "unit": "AWG", "line": 45977, "cites": []},
+        "alt_30c_no_neutral_required_va": {"value": 119000, "unit": "VA", "line": 45977, "cites": []},
+        "alt_30c_no_neutral_required_a": {"value": 143, "unit": "A", "line": 45977, "cites": []},
+        "alt_30c_no_neutral_raceway_conductor": {"value": "1", "unit": "AWG", "line": 45977, "cites": ["Table 310.16 90C"]},
+        "alt_30c_no_neutral_conductor": {"value": "1/0", "unit": "AWG", "line": 45977, "cites": ["Table 310.16 75C"]},
+        "conductor_ampacity_2_0_90c_a": {"value": 195, "unit": "A", "line": 45979, "cites": ["Table 310.16"]},
+        "conductor_adjusted_ampacity_a": {"value": 131, "unit": "A", "line": 45981, "cites": ["240.4"]},
+        "ocpd_protects_conductor": {"value": "150 A protects 2/0 by next size up", "line": 45983, "cites": ["240.4(B)"]},
+        "neutral_unbalance_a": {"value": 42, "unit": "A", "line": 45987, "cites": ["220.61"]},
+        "neutral_by_load": {"value": "8", "unit": "AWG", "line": 45989, "cites": ["215.2(A)(1) Exception No. 3", "Table 310.16 75C"]},
+        "egc": {"value": "6", "unit": "AWG", "line": 45989, "cites": ["Table 250.122"]},
+        "neutral_minimum": {"value": "6", "unit": "AWG", "line": 45989, "cites": ["215.2(B)", "Table 250.122"]}
+      },
+      "table_values": [
+        {"kind": "motor_flc", "table": "430.250", "hp": "5", "volts": 460, "value": 7.6, "scan_page": 841},
+        {"kind": "motor_flc", "table": "430.250", "hp": "1-1/2", "volts": 460, "value": 3.0, "scan_page": 841, "note": "printed as 3 A"},
+        {"kind": "next_std", "table": "240.6(A)", "amps": 132, "value": 150, "line": 45957},
+        {"kind": "next_std", "table": "240.6(A)", "amps": 119, "value": 125, "line": 45959, "note": "100%-rated case; amps as printed (119 A), see flags"},
+        {"kind": "min_size", "table": "310.16", "amps": 132, "material": "cu", "temp": 75, "value": "1/0", "line": 45965},
+        {"kind": "ambient_factor", "table": "310.15(B)(1)(1)", "ambient_c": 35, "temp": 90, "value": 0.96, "line": 45971},
+        {"kind": "adjustment_factor", "table": "310.15(C)(1)", "ccc": 8, "value": 0.70, "line": 45971},
+        {"kind": "min_size", "table": "310.16", "amps": 171, "material": "cu", "temp": 90, "value": "2/0", "line": 45977},
+        {"kind": "adjustment_factor", "table": "310.15(C)(1)", "ccc": 6, "value": 0.80, "line": 45977, "note": "Annex divides by 0.8 for the no-neutral case; 6 CCC (2 feeders x 3 phases) is inferred"},
+        {"kind": "min_size", "table": "310.16", "amps": 143, "material": "cu", "temp": 90, "value": "1", "line": 45977},
+        {"kind": "ampacity", "table": "310.16", "size": "2/0", "material": "cu", "temp": 90, "value": 195, "line": 45979},
+        {"kind": "min_size", "table": "310.16", "amps": 42, "material": "cu", "temp": 75, "value": "8", "line": 45989},
+        {"kind": "egc", "table": "250.122", "ocpd": 150, "material": "cu", "value": "6", "line": 45989},
+        {"kind": "not_in_data", "table": "Table 630.11(A)", "what": "multiplier 0.78 for 60% duty cycle", "scan_page": 841},
+        {"kind": "not_in_data", "table": "630.11(B)", "what": "welder demand 100%, 100%, 85%", "scan_page": 841}
+      ],
+      "engine": {"note": "size_feeder(voltage=480, continuous_a=56600/(480*sqrt3), noncontinuous_a=38900/(480*sqrt3), insulation=XHHW-2, ambient_c=35, ccc=8, neutral_is_ccc=True). Raceway fill is not asserted: the engine fills one circuit per raceway; the Annex has two feeders in one raceway and does not size it."},
+      "flags": [
+        "arithmetic: scan p841 prints '[99,000 VA / (480 V x sqrt3) = 119 A]' under the 95,500 VA actual-load subtotal; 95,500 VA is 114.9 A. No sum on the page gives 99,000 VA. The 132 A and 150 A results do not depend on it; the 100%-rated 125 A result is the same with 115 A or 119 A",
+        "arithmetic: air compressor 7.6 A x 480 V x sqrt3 = 6,318.5 VA printed 6,310 VA (matches sqrt3 taken as 1.73; three significant figures would be 6,320). Subtotals unchanged at three significant figures",
+        "method: line 45989 says the neutral 'might seem to be 8 AWG' from the 75C column alone; the neutral is one of the 8 CCC at 35C, where 8 AWG XHHW-2 is 55 x 0.96 x 0.70 = 37.0 A < 42 A. The final 6 AWG (75 x 0.672 = 50.4 A) is adequate, so the answer stands",
+        "citation: '215.2(B), second paragraph' (line 45989); 2023 215.2(B) (line 7883) is a single paragraph"
+      ]
+    },
+    {
+      "id": "D4(a)", "title": "Multifamily dwelling, 40 units, 120/240 V, standard calculation", "lines": [45993, 46155],
+      "exercises": ["dwelling unit and multifamily load calculation (220 Part III)", "range branch-circuit conductor (210.19(C))", "neutral with 220.61(B) further demand"],
+      "capability": "load calc not planned; range branch-circuit conductor from the Annex's amperes = existing engine", "drivable": "inputs complete; engine for the range circuit",
+      "given": {"units": 40, "meter_banks": [20, 20], "units_with_electric_range": 20, "range_kw_max": 12, "other_ranges": "gas", "unit_area_ft2": 840, "laundry_in_unit": false, "system": "120/240 V 1-phase 3-wire", "voltage": 240, "phases": 1},
+      "results": {
+        "unit_lighting_va": {"value": 2520, "unit": "VA", "line": 46007, "cites": ["Article 220"]},
+        "unit_range_va": {"value": 8000, "unit": "VA", "line": 46009, "cites": ["220.55"]},
+        "unit_lighting_a": {"value": 21, "unit": "A", "line": 46013, "cites": ["210.11(A)"]},
+        "unit_small_appliance_circuits": {"value": "two 2-wire circuits of 12 AWG", "line": 46015, "cites": ["210.11(C)(1)"]},
+        "range_circuit_a": {"value": 33, "unit": "A", "line": 46017, "cites": ["210.19(C)"]},
+        "range_circuit_conductor": {"value": "8", "unit": "AWG (two 8 AWG ungrounded + one 10 AWG neutral)", "line": 46017, "cites": ["210.19(C)"]},
+        "unit_subtotal_va": {"value": 5520, "unit": "VA", "line": 46027, "cites": []},
+        "unit_after_demand_va": {"value": 3882, "unit": "VA", "line": 46035, "cites": ["Table 220.45"]},
+        "unit_with_range_va": {"value": 11882, "unit": "VA", "line": 46039, "cites": []},
+        "unit_feeder_no_range_a": {"value": 16, "unit": "A", "line": 46045, "cites": ["215.2"]},
+        "unit_feeder_with_range_a": {"value": 50, "unit": "A", "line": 46049, "cites": ["215.2"]},
+        "unit_neutral_va": {"value": 9482, "unit": "VA", "line": 46059, "cites": ["220.61"]},
+        "unit_neutral_a": {"value": 39.5, "unit": "A", "line": 46063, "cites": []},
+        "bank20_lighting_after_demand_va": {"value": 40590, "unit": "VA", "line": 46079, "cites": []},
+        "bank20_ranges_va": {"value": 25000, "unit": "VA", "line": 46081, "cites": ["Table 220.55 Col. C"]},
+        "bank20_total_va": {"value": 65590, "unit": "VA", "line": 46083, "cites": []},
+        "bank20_a": {"value": 273, "unit": "A", "line": 46087, "cites": []},
+        "bank20_neutral_va": {"value": 58090, "unit": "VA", "line": 46095, "cites": ["220.61(B)"]},
+        "bank20_neutral_a": {"value": 242, "unit": "A", "line": 46099, "cites": []},
+        "bank20_neutral_after_further_demand_a": {"value": 229, "unit": "A", "line": 46107, "cites": ["220.61(B)"]},
+        "main40_lighting_after_demand_va": {"value": 69150, "unit": "VA", "line": 46127, "cites": ["Table 220.45"]},
+        "main40_ranges_va": {"value": 35000, "unit": "VA", "line": 46129, "cites": ["Table 220.55 Col. C"]},
+        "main40_total_va": {"value": 104150, "unit": "VA", "line": 46131, "cites": []},
+        "main40_a": {"value": 434, "unit": "A", "line": 46135, "cites": []},
+        "main40_neutral_va": {"value": 93650, "unit": "VA", "line": 46143, "cites": ["220.61(B)"]},
+        "main40_neutral_a": {"value": 390, "unit": "A", "line": 46145, "cites": []},
+        "main40_neutral_after_further_demand_a": {"value": 333, "unit": "A", "line": 46153, "cites": ["220.61(B)"]}
+      },
+      "table_values": [
+        {"kind": "not_in_data", "table": "Table 220.55", "what": "Col. C: 1 range 8 kW, 10 ranges 25 kW, 20 ranges 35 kW", "line": 46129},
+        {"kind": "not_in_data", "table": "Table 220.45", "what": "3000 VA at 100%, 3001-120,000 VA at 35%, remainder 25%", "line": 46125}
+      ],
+      "engine": {"note": "range circuit only: size_feeder(voltage=240, phases=1, noncontinuous_a=33). Annex cites 210.19(C) (minimum 40 A branch circuit for ranges of 8-3/4 kW or more); the engine reaches 8 AWG through 240.4(D) instead (35 A device exceeds the 30 A limit of 10 AWG). It does not size the reduced range neutral"},
+      "flags": ["trivial: stray heading 'D.8.6 Feeder Neutral' (line 46051)", "trivial: '20 units x 5520 V' unit typo for VA (line 46071)"]
+    },
+    {
+      "id": "D4(b)", "title": "Multifamily dwelling, 40 units, optional calculation (220.84)", "lines": [46157, 46335],
+      "exercises": ["unit load (220 Part III)", "multifamily optional method (Table 220.84(B))", "range branch circuit (Table 220.55 Col. B, 210.19(C))", "neutral with 220.61(B)"],
+      "capability": "load calc not planned; range branch-circuit conductor = existing engine", "drivable": "inputs complete; engine for the range circuit",
+      "given": {"units": 40, "meter_banks": [20, 20], "range_kw": 8, "space_heaters": {"count": 4, "kw_each": 1.5, "volts": 240}, "water_heater_kw": 2.5, "water_heater_v": 240, "unit_area_ft2": 840, "common_laundry": true, "system": "120/240 V 1-phase 3-wire", "voltage": 240, "phases": 1},
+      "results": {
+        "range_circuit_a": {"value": 27, "unit": "A", "line": 46189, "cites": ["Table 220.55 Col. B", "210.19(C)"]},
+        "range_circuit_conductor": {"value": "10", "unit": "AWG (three 10 AWG)", "line": 46189, "cites": ["210.19(C)"]},
+        "space_heating_a": {"value": 25, "unit": "A", "line": 46191, "cites": ["210.11"]},
+        "unit_after_demand_va": {"value": 3882, "unit": "VA", "line": 46209, "cites": []},
+        "unit_range_va": {"value": 6400, "unit": "VA", "line": 46211, "cites": []},
+        "unit_total_va": {"value": 18782, "unit": "VA", "line": 46217, "cites": ["220.51"]},
+        "unit_feeder_a": {"value": 78, "unit": "A", "line": 46223, "cites": []},
+        "unit_neutral_va": {"value": 8362, "unit": "VA", "line": 46235, "cites": ["220.61(B)"]},
+        "unit_neutral_a": {"value": 35, "unit": "A", "line": 46239, "cites": []},
+        "bank20_connected_va": {"value": 440400, "unit": "VA", "line": 46255, "cites": []},
+        "bank20_demand_va": {"value": 167352, "unit": "VA", "line": 46259, "cites": ["Table 220.84(B)"]},
+        "bank20_a": {"value": 697, "unit": "A", "line": 46261, "cites": []},
+        "main40_connected_va": {"value": 880800, "unit": "VA", "line": 46275, "cites": []},
+        "main40_demand_va": {"value": 246624, "unit": "VA", "line": 46279, "cites": ["Table 220.84(B)"]},
+        "main40_a": {"value": 1028, "unit": "A", "line": 46281, "cites": []},
+        "bank20_neutral_va": {"value": 65090, "unit": "VA", "line": 46297, "cites": ["Table 220.55", "220.61(B)"]},
+        "bank20_neutral_a": {"value": 271, "unit": "A", "line": 46299, "cites": []},
+        "bank20_neutral_after_further_demand_a": {"value": 250, "unit": "A", "line": 46307, "cites": ["220.61(B)"]},
+        "main40_neutral_va": {"value": 107650, "unit": "VA", "line": 46325, "cites": ["Table 220.55", "220.61(B)"]},
+        "main40_neutral_a": {"value": 449, "unit": "A", "line": 46327, "cites": []},
+        "main40_neutral_after_further_demand_a": {"value": 374, "unit": "A", "line": 46335, "cites": ["220.61(B)"]}
+      },
+      "table_values": [
+        {"kind": "not_in_data", "table": "Table 220.84(B)", "what": "20 units 38%, 40 units 28%", "line": 46279},
+        {"kind": "not_in_data", "table": "Table 220.55", "what": "Col. B 80% for one 8 kW range; Col. C 20 ranges 35 kW, 40 ranges 55 kW", "line": 46323}
+      ],
+      "engine": {"note": "range circuit only: size_feeder(voltage=240, phases=1, noncontinuous_a=27)"},
+      "flags": []
+    },
+    {
+      "id": "D5(a)", "title": "Multifamily dwelling D4(a) served at 208Y/120 V", "lines": [46337, 46427],
+      "exercises": ["unit feeder from 2 legs of 208Y/120 (220.61(C)(1))", "range branch circuit at 208 V", "balancing ranges over three phases (Table 220.55)", "neutral with 220.61(B)"],
+      "capability": "load calc not planned; range branch-circuit conductor = existing engine", "drivable": "inputs complete (with D4(a)); engine for the range circuit",
+      "given": {"base": "D4(a)", "system": "208Y/120 V 3-phase 4-wire; units on 2 phase legs + neutral", "voltage": 208, "phases": 1},
+      "results": {
+        "range_circuit_a": {"value": 38, "unit": "A", "line": 46345, "cites": ["210.19(C)"]},
+        "range_circuit_conductor": {"value": "8", "unit": "AWG (two 8 AWG + one 10 AWG)", "line": 46345, "cites": ["210.19(C)"]},
+        "unit_feeder_no_range_a": {"value": 16, "unit": "A", "line": 46351, "cites": ["215.2"]},
+        "unit_range_a": {"value": 39, "unit": "A", "line": 46355, "cites": []},
+        "unit_feeder_with_range_a": {"value": 55, "unit": "A", "line": 46357, "cites": []},
+        "bank20_ranges_per_leg_pair": {"value": 4, "unit": "ranges", "line": 46367, "cites": []},
+        "bank20_range_demand_va": {"value": 23000, "unit": "VA", "line": 46371, "cites": ["Table 220.55"]},
+        "bank20_equiv_3ph_range_va": {"value": 34500, "unit": "VA", "line": 46375, "cites": []},
+        "bank20_total_va": {"value": 75090, "unit": "VA", "line": 46379, "cites": []},
+        "bank20_a": {"value": 208, "unit": "A", "line": 46381, "cites": []},
+        "bank20_neutral_va": {"value": 64700, "unit": "VA", "line": 46387, "cites": []},
+        "bank20_neutral_a": {"value": 180, "unit": "A", "line": 46391, "cites": []},
+        "main40_ranges_per_leg_pair": {"value": 7, "unit": "ranges", "line": 46399, "cites": []},
+        "main40_range_demand_va": {"value": 29000, "unit": "VA", "line": 46403, "cites": ["Table 220.55"]},
+        "main40_equiv_3ph_range_va": {"value": 43500, "unit": "VA", "line": 46407, "cites": []},
+        "main40_total_va": {"value": 112650, "unit": "VA", "line": 46411, "cites": []},
+        "main40_a": {"value": 313, "unit": "A", "line": 46413, "cites": []},
+        "main40_neutral_va": {"value": 99600, "unit": "VA", "line": 46417, "cites": []},
+        "main40_neutral_a": {"value": 277, "unit": "A", "line": 46419, "cites": []},
+        "main40_neutral_after_further_demand_a": {"value": 254, "unit": "A", "line": 46427, "cites": ["220.61"]}
+      },
+      "table_values": [{"kind": "not_in_data", "table": "Table 220.55", "what": "Col. C 8 ranges 23 kW, 14 ranges 29 kW", "line": 46403}],
+      "engine": {"note": "range circuit only: size_feeder(voltage=208, phases=1, noncontinuous_a=38)"},
+      "flags": [
+        "arithmetic: 8000 VA / 208 V = 38.46 A is printed 38 A at line 46345 and 39 A at line 46355 (220.5(B) drops 0.46, so 38); the 55 A total at line 46357 uses 39",
+        "arithmetic: 40,590 + 0.70 x 34,500 = 64,740 VA printed 64,700 VA (line 46387); 180 A unchanged",
+        "arithmetic: 99,600 VA / (208 x 1.732) = 276.47 A printed 277 A (line 46419); with 276 A the further-demand result would be 200 + 53 = 253 A, not 254 A"
+      ]
+    },
+    {
+      "id": "D5(b)", "title": "Multifamily dwelling D4(b) optional calculation served at 208Y/120 V", "lines": [46429, 46543],
+      "exercises": ["unit feeder line-to-line and line-to-neutral split", "range and space-heating branch circuits at 208 V", "optional method at 208Y/120", "neutral with 220.61(B)"],
+      "capability": "load calc not planned; range and heating branch-circuit conductors = existing engine", "drivable": "inputs complete (with D4(b)); engine for the branch circuits",
+      "given": {"base": "D4(b)", "system": "208Y/120 V 3-phase 4-wire; units on 2 phase legs + neutral", "voltage": 208, "phases": 1, "space_heating_circuits": 2, "space_heating_circuit_ocpd_a": 20},
+      "results": {
+        "range_circuit_a": {"value": 31, "unit": "A", "line": 46437, "cites": ["Table 220.55 Col. B", "210.19(C)"]},
+        "range_circuit_conductor": {"value": "8", "unit": "AWG (two 8 AWG + one 10 AWG)", "line": 46437, "cites": ["210.19(C)"]},
+        "space_heating_a": {"value": 29, "unit": "A", "line": 46439, "cites": []},
+        "space_heating_conductor": {"value": "12", "unit": "AWG (two 20-A 2-pole circuits)", "line": 46441, "cites": []},
+        "unit_feeder_a": {"value": 90, "unit": "A", "line": 46447, "cites": []},
+        "unit_line_to_neutral_a": {"value": 16.2, "unit": "A", "line": 46451, "cites": []},
+        "unit_line_to_line_va": {"value": 14900, "unit": "VA", "line": 46453, "cites": []},
+        "unit_line_to_line_a": {"value": 71.6, "unit": "A", "line": 46453, "cites": []},
+        "unit_total_a": {"value": 88, "unit": "A", "line": 46455, "cites": []},
+        "bank20_a": {"value": 465, "unit": "A", "line": 46461, "cites": []},
+        "bank20_neutral_lighting_va": {"value": 40590, "unit": "VA", "line": 46473, "cites": []},
+        "bank20_neutral_equiv_range_va": {"value": 43500, "unit": "VA", "line": 46487, "cites": ["Table 220.55"]},
+        "bank20_neutral_va": {"value": 84090, "unit": "VA", "line": 46489, "cites": []},
+        "bank20_neutral_a": {"value": 234, "unit": "A", "line": 46491, "cites": []},
+        "main40_a": {"value": 685, "unit": "A", "line": 46497, "cites": []},
+        "main40_range_demand_per_phase_va": {"value": 43000, "unit": "VA", "line": 46525, "cites": ["Table 220.55"]},
+        "main40_equiv_3ph_range_va": {"value": 64500, "unit": "VA", "line": 46529, "cites": []},
+        "main40_neutral_range_va": {"value": 45150, "unit": "VA", "line": 46531, "cites": ["Table 220.55", "220.61(B)"]},
+        "main40_neutral_va": {"value": 114300, "unit": "VA", "line": 46533, "cites": []},
+        "main40_neutral_a": {"value": 317, "unit": "A", "line": 46535, "cites": []},
+        "main40_neutral_after_further_demand_a": {"value": 282, "unit": "A", "line": 46543, "cites": ["220.61(B)"]}
+      },
+      "table_values": [{"kind": "not_in_data", "table": "Table 220.55", "what": "Col. C 14 ranges 29 kW; 28 ranges 15 kW + 1 kW per range", "line": 46525}],
+      "engine": {"note": "range circuit: size_feeder(voltage=208, phases=1, noncontinuous_a=31). Heating circuit: size_feeder(voltage=208, phases=1, noncontinuous_a=29/2, ocpd=20); the even split over the two circuits is an assumption, the Annex states only 29 A and two 20-A circuits"},
+      "flags": [
+        "arithmetic: 84,090 VA / (208 x 1.732) = 233.42 A printed 234 A (line 46491)",
+        "method: the 20-unit neutral at line 46489 adds the equivalent range load at 100% (43,500 VA); D5(a) (lines 46387, 46417) and the 40-unit case here (line 46531) take 70% per 220.61(B)"
+      ]
+    },
+    {
+      "id": "D6(A)", "title": "Range demand, 24 ranges of 16 kW (Table 220.55 Note 1)", "lines": [46549, 46559],
+      "exercises": ["range demand over 12 kW (Table 220.55 Note 1)"],
+      "capability": "not planned: Article 220 load calculation", "drivable": "inputs complete",
+      "given": {"ranges": 24, "kw_each": 16},
+      "results": {
+        "col_c_demand_kw": {"value": 39, "unit": "kW", "line": 46553, "cites": ["Table 220.55 Col. C"]},
+        "increase_pct": {"value": 20, "unit": "%", "line": 46555, "cites": ["Table 220.55 Note 1"]},
+        "increase_kw": {"value": 7.8, "unit": "kW", "line": 46557, "cites": []},
+        "demand_kw": {"value": 46.8, "unit": "kW", "line": 46559, "cites": []}
+      },
+      "table_values": [{"kind": "not_in_data", "table": "Table 220.55", "what": "Col. C 24 ranges 39 kW", "line": 46553}],
+      "flags": []
+    },
+    {
+      "id": "D6(B)", "title": "Range demand, ranges of unequal rating (Table 220.55 Note 2)", "lines": [46561, 46583],
+      "exercises": ["range demand, unequal ratings (Table 220.55 Note 2)"],
+      "capability": "not planned: Article 220 load calculation", "drivable": "inputs complete",
+      "given": {"ranges": [{"count": 5, "kw": 11}, {"count": 2, "kw": 12}, {"count": 20, "kw": 13.5}, {"count": 3, "kw": 18}]},
+      "results": {
+        "total_kw": {"value": 408, "unit": "kW", "line": 46573, "cites": []},
+        "average_kw": {"value": 13.6, "unit": "kW", "line": 46575, "cites": []},
+        "col_c_demand_kw": {"value": 45, "unit": "kW", "line": 46577, "cites": ["Table 220.55 Col. C"]},
+        "excess_kw_used": {"value": 2, "unit": "kW", "line": 46577, "cites": []},
+        "increase_pct": {"value": 10, "unit": "%", "line": 46579, "cites": ["Table 220.55 Note 2"]},
+        "demand_kw": {"value": 49.5, "unit": "kW", "line": 46583, "cites": []}
+      },
+      "table_values": [{"kind": "not_in_data", "table": "Table 220.55", "what": "Col. C 30 ranges 15 kW + 1 kW per range", "line": 46577}],
+      "flags": []
+    },
+    {
+      "id": "D7(a)", "title": "Dwelling service conductor, 175 A, no correction (310.12)", "lines": [46589, 46593],
+      "exercises": ["310.12 dwelling service conductor at 83% of rating", "Table 310.16 75C column"],
+      "capability": "existing Tables; size_feeder has no 310.12 option", "drivable": "yes",
+      "given": {"service_rating_a": 175, "pct_of_rating": 83, "termination_c": 75, "ambient_c": 30, "voltage": 240, "phases": 1},
+      "results": {
+        "required_ampacity_a": {"value": 145.25, "unit": "A", "line": 46591, "cites": ["310.12"]},
+        "conductor_cu": {"value": "1/0", "unit": "AWG", "line": 46593, "cites": ["Table 310.16 75C"]},
+        "conductor_al": {"value": "3/0", "unit": "AWG", "line": 46593, "cites": ["Table 310.16 75C"]}
+      },
+      "table_values": [
+        {"kind": "min_size", "table": "310.16", "amps": 145.25, "material": "cu", "temp": 75, "value": "1/0", "line": 46593},
+        {"kind": "min_size", "table": "310.16", "amps": 145.25, "material": "al", "temp": 75, "value": "3/0", "line": 46593}
+      ],
+      "flags": []
+    },
+    {
+      "id": "D7(b)", "title": "Dwelling service conductor, 175 A, 38C ambient, XHHW-2 (310.12 with correction)", "lines": [46595, 46603],
+      "exercises": ["310.12 with ambient correction (Table 310.15(B)(1)(1))"],
+      "capability": "existing engine (correction and termination checks); no 310.12 option", "drivable": "yes",
+      "given": {"service_rating_a": 175, "pct_of_rating": 83, "ambient_c": 38, "insulation": "XHHW-2", "termination_c": 75, "voltage": 240, "phases": 1},
+      "results": {
+        "required_ampacity_a": {"value": 145.25, "unit": "A", "line": 46597, "cites": ["310.12"]},
+        "correction_factor": {"value": 0.91, "unit": "", "line": 46599, "cites": ["Table 310.15(B)(1)(1)"]},
+        "corrected_required_a": {"value": 159.6, "unit": "A", "line": 46601, "cites": []},
+        "conductor_cu": {"value": "2/0", "unit": "AWG", "line": 46603, "cites": ["Table 310.16"]},
+        "conductor_al": {"value": "4/0", "unit": "AWG", "line": 46603, "cites": ["Table 310.16"]}
+      },
+      "table_values": [
+        {"kind": "ambient_factor", "table": "310.15(B)(1)(1)", "ambient_c": 38, "temp": 90, "value": 0.91, "line": 46599},
+        {"kind": "min_size", "table": "310.16", "amps": 159.6, "material": "cu", "temp": 75, "value": "2/0", "line": 46603, "note": "reproduces the Annex's method: 159.6 A looked up in the 75C column"},
+        {"kind": "min_size", "table": "310.16", "amps": 159.6, "material": "al", "temp": 75, "value": "4/0", "line": 46603, "note": "reproduces the Annex's method: 159.6 A looked up in the 75C column"}
+      ],
+      "flags": ["method: the Annex divides by the 90C-column factor 0.91 and then picks from the 75C column. 310.12's last paragraph (line 13325) lets correction factors apply to the ampacity at the conductor's temperature rating (90C for XHHW-2); on that reading 1/0 Cu (170 x 0.91 = 154.7 A, 75C 150 A) and 3/0 Al (175 x 0.91 = 159.3 A, 75C 155 A) both meet 145.25 A. The Annex answer is one size larger than that reading in both materials"]
+    },
+    {
+      "id": "D7(c)", "title": "Dwelling service and feeder conductor table (310.12, 75C, no correction)", "lines": [46605, 46609], "scan_pages": [847],
+      "exercises": ["310.12 conductor at 83% of rating against the Table 310.16 75C column, 100-400 A"],
+      "capability": "existing Tables; size_feeder has no 310.12 option", "drivable": "yes",
+      "given": {"pct_of_rating": 83, "termination_c": 75, "ambient_c": 30, "voltage": 240, "phases": 1},
+      "results": {
+        "rows": {"scan_page": 847, "cites": ["310.12"], "note": "identical, row for row, to Table 310.12(A) on scan page 186 (printed 70-183), read 2026-12-12",
+                 "value": [[100, "4", "2"], [110, "3", "1"], [125, "2", "1/0"], [150, "1", "2/0"], [175, "1/0", "3/0"], [200, "2/0", "4/0"], [225, "3/0", "250"], [250, "4/0", "300"], [300, "250", "350"], [350, "350", "500"], [400, "400", "600"]],
+                 "columns": ["rating_a", "cu", "al"]}
+      },
+      "table_values": [{"kind": "not_in_data", "table": "Table 310.12(A)", "what": "same 11 rows as the D7 table", "scan_page": 186}],
+      "flags": []
+    },
+    {
+      "id": "D8", "title": "Motor circuit conductors, overload, branch-circuit and feeder short-circuit and ground-fault protection", "lines": [46611, 46661],
+      "exercises": ["motor branch conductor 125% (430.22, 430.23(A))", "overload 125% of nameplate (430.32(A)(1))", "branch SC/GF by Table 430.52(C)(1) and its relaxations", "motor feeder SC/GF (430.62(A))"],
+      "capability": "motor (parallel feature); existing Tables cover the FLC, percentages and standard sizes", "drivable": "inputs complete for a motor tool",
+      "given": {"feeder": "480 V 3-phase", "motor_a": {"count": 1, "hp": 25, "volts": 460, "type": "squirrel cage", "design": "B", "nameplate_fla": 32, "service_factor": 1.15},
+                "motor_b": {"count": 2, "hp": 30, "volts": 460, "type": "wound rotor", "nameplate_primary_fla": 38, "nameplate_secondary_fla": 65, "temp_rise_c": 40}},
+      "results": {
+        "flc_25hp_a": {"value": 34, "unit": "A", "line": 46625, "cites": ["Table 430.250", "430.6(A)"]},
+        "flc_30hp_a": {"value": 40, "unit": "A", "line": 46629, "cites": ["Table 430.250", "430.6(A)"]},
+        "conductor_25hp_a": {"value": 43, "unit": "A", "line": 46625, "cites": ["430.22", "430.23(A)"]},
+        "conductor_30hp_primary_a": {"value": 50, "unit": "A", "line": 46629, "cites": ["430.22"]},
+        "conductor_30hp_secondary_a": {"value": 81, "unit": "A", "line": 46631, "cites": ["430.23(A)"]},
+        "overload_25hp_a": {"value": 40.0, "unit": "A", "line": 46637, "cites": ["430.6(A)", "430.32(A)(1)"]},
+        "overload_30hp_a": {"value": 48, "unit": "A", "line": 46641, "cites": ["430.32(A)(1)"]},
+        "sc_25hp_ntd_fuse_calc_a": {"value": 102, "unit": "A", "line": 46647, "cites": ["Table 430.52(C)(1)"]},
+        "sc_25hp_ntd_fuse_a": {"value": 110, "unit": "A", "line": 46647, "cites": ["240.6", "430.52(C)(1) Exception No. 1"]},
+        "sc_25hp_ntd_fuse_max_a": {"value": 125, "unit": "A", "line": 46647, "cites": ["430.52(C)(1) Exception No. 2(1)"]},
+        "sc_25hp_td_fuse_calc_a": {"value": 59.5, "unit": "A", "line": 46649, "cites": ["Table 430.52(C)(1)"]},
+        "sc_25hp_td_fuse_a": {"value": 60, "unit": "A", "line": 46649, "cites": ["240.6", "430.52(C)(1) Exception No. 1"]},
+        "sc_25hp_td_fuse_max_a": {"value": 70, "unit": "A", "line": 46649, "cites": ["430.52(C)(1) Exception No. 2(2)"]},
+        "sc_30hp_ntd_fuse_a": {"value": 60, "unit": "A", "line": 46653, "cites": ["Table 430.52(C)(1)"]},
+        "sc_30hp_ntd_fuse_max_a": {"value": 150, "unit": "A", "line": 46653, "cites": ["430.52(C)(1) Exception No. 2(1)"]},
+        "sc_30hp_td_fuse_a": {"value": 60, "unit": "A", "line": 46655, "cites": ["Table 430.52(C)(1)"]},
+        "sc_30hp_td_fuse_max_a": {"value": 90, "unit": "A", "line": 46655, "cites": ["430.52(C)(1) Exception No. 2(2)"]},
+        "sc_30hp_itb_a": {"value": 60, "unit": "A", "line": 46657, "cites": ["Table 430.52(C)(1)"]},
+        "sc_30hp_itb_max_a": {"value": 150, "unit": "A", "line": 46657, "cites": ["430.52(C)(1) Exception No. 2(3)"]},
+        "feeder_ntd_fuse_sum_a": {"value": 190, "unit": "A", "line": 46659, "cites": ["430.62(A)"]},
+        "feeder_ntd_fuse_a": {"value": 175, "unit": "A", "line": 46659, "cites": ["240.6", "Table 430.52(C)(1)", "430.62(A)"]},
+        "sc_25hp_itb_calc_a": {"value": 85, "unit": "A", "line": 46661, "cites": ["Table 430.52(C)(1)"]},
+        "sc_25hp_itb_a": {"value": 90, "unit": "A", "line": 46661, "cites": ["240.6"]},
+        "feeder_itb_sum_a": {"value": 170, "unit": "A", "line": 46661, "cites": ["430.62(A)"]},
+        "feeder_itb_a": {"value": 150, "unit": "A", "line": 46661, "cites": ["240.6", "Table 430.52(C)(1)", "430.62(A)"]}
+      },
+      "table_values": [
+        {"kind": "motor_flc", "table": "430.250", "hp": "25", "volts": 460, "value": 34, "line": 46625},
+        {"kind": "motor_flc", "table": "430.250", "hp": "30", "volts": 460, "value": 40, "line": 46629},
+        {"kind": "motor_pct", "table": "430.52(C)(1)", "key": "squirrel_cage_other_than_design_b", "column": "nontime_delay_fuse", "value": 300, "line": 46647, "note": "Design B, not stated as energy-efficient; the Design B energy-efficient row prints the same three values"},
+        {"kind": "motor_pct", "table": "430.52(C)(1)", "key": "squirrel_cage_other_than_design_b", "column": "dual_element_fuse", "value": 175, "line": 46649},
+        {"kind": "motor_pct", "table": "430.52(C)(1)", "key": "squirrel_cage_other_than_design_b", "column": "inverse_time_breaker", "value": 250, "line": 46661},
+        {"kind": "motor_pct", "table": "430.52(C)(1)", "key": "design_b_energy_efficient_premium", "column": "nontime_delay_fuse", "value": 300, "line": 46647},
+        {"kind": "motor_pct", "table": "430.52(C)(1)", "key": "design_b_energy_efficient_premium", "column": "dual_element_fuse", "value": 175, "line": 46649},
+        {"kind": "motor_pct", "table": "430.52(C)(1)", "key": "design_b_energy_efficient_premium", "column": "inverse_time_breaker", "value": 250, "line": 46661},
+        {"kind": "motor_pct", "table": "430.52(C)(1)", "key": "wound_rotor", "column": "nontime_delay_fuse", "value": 150, "line": 46653},
+        {"kind": "motor_pct", "table": "430.52(C)(1)", "key": "wound_rotor", "column": "dual_element_fuse", "value": 150, "line": 46655},
+        {"kind": "motor_pct", "table": "430.52(C)(1)", "key": "wound_rotor", "column": "inverse_time_breaker", "value": 150, "line": 46657},
+        {"kind": "next_std", "table": "240.6(A)", "amps": 102, "value": 110, "line": 46647},
+        {"kind": "next_std", "table": "240.6(A)", "amps": 59.5, "value": 60, "line": 46649},
+        {"kind": "next_std", "table": "240.6(A)", "amps": 85, "value": 90, "line": 46661},
+        {"kind": "largest_std_not_over", "table": "240.6(A)", "pct": 400, "of_a": 34, "value": 125, "line": 46647, "note": "400% of 34 A; the Annex states the limit and the result, not the product"},
+        {"kind": "largest_std_not_over", "table": "240.6(A)", "pct": 225, "of_a": 34, "value": 70, "line": 46649},
+        {"kind": "largest_std_not_over", "table": "240.6(A)", "pct": 400, "of_a": 40, "value": 150, "line": 46653},
+        {"kind": "largest_std_not_over", "table": "240.6(A)", "pct": 225, "of_a": 40, "value": 90, "line": 46655},
+        {"kind": "largest_std_not_over", "table": "240.6(A)", "pct": 100, "of_a": 190, "value": 175, "line": 46659},
+        {"kind": "largest_std_not_over", "table": "240.6(A)", "pct": 100, "of_a": 170, "value": 150, "line": 46661}
+      ],
+      "flags": ["citation: cites '430.52(C)(1), Exception No. 1' and 'Exception No. 2(1)/(2)/(3)' (lines 46647-46657); the 2023 text numbers these 430.52(C)(1)(a) and (C)(1)(b)(1)-(3) (lines 22895-22903)"]
+    },
+    {
+      "id": "D9", "title": "Elevator feeder ampacity, generator field control (six elevators)", "lines": [46665, 46697],
+      "exercises": ["intermittent-duty motor current (Table 430.22(E))", "elevator feeder demand factor (Table 620.14)", "controller continuous current (430.24, 215.3)"],
+      "capability": "not planned: Article 620 demand (Table 620.14); Table 430.22(E) would belong to motor if added", "drivable": "inputs complete",
+      "given": {"voltage": 460, "phases": 3, "elevators": 6, "largest_mg_motor": {"hp": 40, "nameplate_a": 52}, "other_mg_motors": {"count": 5, "hp": 30, "nameplate_a": 40}, "controller_a_continuous_each": 10, "mg_sets_continuous_rated": true},
+      "results": {
+        "duty_pct": {"value": 140, "unit": "%", "line": 46673, "cites": ["620.13(D)", "620.61(B)(1)", "Table 430.22(E)"]},
+        "motor_30hp_a": {"value": 56, "unit": "A", "line": 46677, "cites": []},
+        "motor_40hp_a": {"value": 73, "unit": "A", "line": 46681, "cites": []},
+        "motors_total_a": {"value": 353, "unit": "A", "line": 46685, "cites": []},
+        "demand_factor": {"value": 0.79, "unit": "", "line": 46687, "cites": ["620.14", "Table 620.14"]},
+        "diverse_a": {"value": 279, "unit": "A", "line": 46687, "cites": []},
+        "controller_a": {"value": 13, "unit": "A", "line": 46689, "cites": ["430.24", "215.3"]},
+        "feeder_ampacity_a": {"value": 354, "unit": "A", "line": 46693, "cites": []}
+      },
+      "table_values": [
+        {"kind": "not_in_data", "table": "Table 430.22(E)", "what": "140% for a continuous-rated motor on intermittent duty (elevator)", "line": 46673},
+        {"kind": "not_in_data", "table": "Table 620.14", "what": "0.79 for six elevators", "line": 46687}
+      ],
+      "flags": ["arithmetic: controller current stated as 13 A (line 46689) but the total uses 12.5 A per elevator (line 46693)"]
+    },
+    {
+      "id": "D10", "title": "Elevator feeder ampacity, adjustable-speed drive control (six elevators)", "lines": [46699, 46733],
+      "exercises": ["drive transformer input current from kVA and efficiency", "elevator feeder demand factor (Table 620.14)", "controller continuous current"],
+      "capability": "not planned: Article 620 demand (Table 620.14)", "drivable": "inputs complete",
+      "given": {"voltage": 460, "phases": 3, "elevators": 6, "transformer_kva_each": 95, "transformer_efficiency": 0.90, "controller_a_continuous_each": 10},
+      "results": {
+        "transformer_input_a": {"value": 133, "unit": "A", "line": 46715, "cites": []},
+        "total_a": {"value": 798, "unit": "A", "line": 46719, "cites": ["620.13(D)"]},
+        "demand_factor": {"value": 0.79, "unit": "", "line": 46721, "cites": ["620.14", "Table 620.14"]},
+        "diverse_a": {"value": 630, "unit": "A", "line": 46721, "cites": []},
+        "controller_a": {"value": 13, "unit": "A", "line": 46723, "cites": ["430.24", "215.3"]},
+        "feeder_ampacity_a": {"value": 705, "unit": "A", "line": 46727, "cites": []}
+      },
+      "table_values": [{"kind": "not_in_data", "table": "Table 620.14", "what": "0.79 for six elevators", "line": 46721}],
+      "flags": [
+        "arithmetic: 95,000 / (sqrt3 x 460 x 0.90) = 132.48 A printed 133 A (line 46715; matches sqrt3 taken as 1.73). 220.5(B) would give 132 A; downstream 798, 630 and 705 A use 133",
+        "arithmetic: controller current stated as 13 A (line 46723) but the total uses 12.5 A per elevator (line 46727)"
+      ]
+    },
+    {
+      "id": "D11", "title": "Mobile home (550.18)", "lines": [46735, 46767], "scan_pages": [849],
+      "exercises": ["mobile home load per leg (550.18)", "supply cord rating"],
+      "capability": "not planned: Article 550 load calculation", "drivable": "inputs complete",
+      "given": {"floor_ft": [70, 10], "small_appliance_circuits": 2, "laundry_circuits": "1 (added in the calculation at line 46747; not in the problem statement)", "heater_va_240v": 1000, "exhaust_fan_va_120v": 200, "dishwasher_va_120v": 400, "range_va": 7000},
+      "results": {
+        "lighting_va": {"value": 2100, "unit": "VA", "line": 46743, "cites": []},
+        "subtotal_va": {"value": 6600, "unit": "VA", "line": 46749, "cites": []},
+        "after_demand_va": {"value": 4260, "unit": "VA", "line": 46755, "cites": []},
+        "lighting_a_per_leg": {"value": 17.75, "unit": "A", "line": 46757, "cites": []},
+        "leg_a_total_a": {"value": 47, "unit": "A", "scan_page": 849, "cites": [], "rows": {"lighting and appliances": 18, "heater": 4, "fan (125%)": 2, "dishwasher": 0, "range (x0.8)": 23}},
+        "leg_b_total_a": {"value": 48, "unit": "A", "scan_page": 849, "cites": [], "rows": {"lighting and appliances": 18, "heater": 4, "fan (125%)": 0, "dishwasher": 3, "range (x0.8)": 23}},
+        "supply_cord_a": {"value": 50, "unit": "A", "line": 46765, "cites": []}
+      },
+      "table_values": [],
+      "flags": []
+    },
+    {
+      "id": "D12", "title": "Park trailer (552.47)", "lines": [46769, 46797], "scan_pages": [849],
+      "exercises": ["park trailer load per leg (552.47)", "supply cord rating"],
+      "capability": "not planned: Article 552 load calculation", "drivable": "inputs complete",
+      "given": {"floor_ft": [40, 10], "small_appliance_circuits": 2, "laundry_circuits": "1 (added in the calculation at line 46781; not in the problem statement)", "heater_va_240v": 1000, "exhaust_fan_va_120v": 200, "dishwasher_va_120v": 400, "range_va": 7000},
+      "results": {
+        "lighting_va": {"value": 1200, "unit": "VA", "line": 46777, "cites": []},
+        "subtotal_va": {"value": 5700, "unit": "VA", "line": 46783, "cites": []},
+        "after_demand_va": {"value": 3945, "unit": "VA", "line": 46789, "cites": []},
+        "lighting_a_per_leg": {"value": 16.44, "unit": "A", "line": 46791, "cites": []},
+        "leg_a_total_a": {"value": 45, "unit": "A", "scan_page": 849, "cites": [], "rows": {"lighting and appliances": 16, "heater": 4, "fan (125%)": 2, "dishwasher": 0, "range (x0.8)": 23}},
+        "leg_b_total_a": {"value": 46, "unit": "A", "scan_page": 849, "cites": [], "rows": {"lighting and appliances": 16, "heater": 4, "fan (125%)": 0, "dishwasher": 3, "range (x0.8)": 23}},
+        "supply_cord_a": {"value": 50, "unit": "A", "line": 46795, "cites": []}
+      },
+      "table_values": [],
+      "flags": []
+    },
+    {
+      "id": "D13(a)", "title": "Cable tray, multiconductor cables 4/0 AWG and larger", "lines": [46803, 46817], "scan_pages": [850],
+      "exercises": ["cable tray width by sum of diameters (392.22(A)(1)(a))"],
+      "capability": "not planned: cable tray (392)", "drivable": "inputs complete",
+      "given": {"cable": "3-conductor Type MC 4/0 AWG", "od_in": 1.57, "count": 12, "od_source": "catalog"},
+      "results": {"sum_of_diameters_in": {"value": 18.84, "unit": "in", "line": 46815, "cites": ["392.22(A)(1)(a)"]}, "min_tray_width_in": {"value": 18.84, "unit": "in", "line": 46815, "cites": []}},
+      "table_values": [],
+      "flags": []
+    },
+    {
+      "id": "D13(b)", "title": "Cable tray, multiconductor cables smaller than 4/0 AWG", "lines": [46819, 46835], "scan_pages": [850],
+      "exercises": ["cable tray width by allowable area (392.22(A)(1)(b), Table 392.22(A) Col. 1)"],
+      "capability": "not planned: cable tray (392)", "drivable": "inputs complete",
+      "given": {"cable": "4-conductor Type MC 1 AWG", "area_in2": 1.1350, "count": 9, "area_source": "catalog",
+                "table_d13b": {"columns": ["width_in", "allowable_area_in2"], "rows": [[6, 7.0], [9, 10.5], [12, 14.0], [18, 21.0], [24, 28.0], [30, 35.0], [36, 42.0]], "scan_page": 850}},
+      "results": {"total_area_in2": {"value": 12.15, "unit": "in2", "line": 46833, "cites": []}, "allowable_area_used_in2": {"value": 14.0, "unit": "in2", "line": 46833, "cites": ["Table 392.22(A) Col. 1"]}, "tray_width_in": {"value": 12, "unit": "in", "line": 46833, "cites": []}},
+      "table_values": [{"kind": "not_in_data", "table": "Table 392.22(A) Col. 1", "what": "7 rows as excerpted in Table D13(b)", "scan_page": 850}],
+      "flags": ["arithmetic: scan p850 prints area 1.1350 in2 x 9 cables = 12.15 in2; 1.1350 x 9 = 10.215 in2 (12.15 = 1.350 x 9). With 10.215 in2 the 10.5 in2 row (9 in. tray) would suffice instead of 14.0 in2 (12 in.)"]
+    },
+    {
+      "id": "D13(c)", "title": "Cable tray, single conductors 1/0 through 4/0 AWG", "lines": [46837, 46849], "scan_pages": [850],
+      "exercises": ["cable tray width by sum of diameters (392.22(B)(1)(d))", "Chapter 9 Table 5 diameter"],
+      "capability": "not planned: cable tray (392); Ch9-T5 data checks the diameter", "drivable": "inputs complete",
+      "given": {"cable": "THHN 4/0 AWG", "od_in": 0.642, "count": 18, "od_source": "Chapter 9 Table 5"},
+      "results": {"sum_of_diameters_in": {"value": 11.556, "unit": "in", "scan_page": 850, "cites": ["392.22(B)(1)(d)"]}, "min_tray_width_in": {"value": 11.56, "unit": "in", "line": 46847, "cites": []}},
+      "table_values": [{"kind": "wire_diameter", "table": "Ch9-T5", "family": "THHN", "size": "4/0", "value": 0.642, "scan_page": 850, "note": "data holds area only; diameter derived as sqrt(4A/pi)"}],
+      "flags": []
+    },
+    {
+      "id": "D13(d)", "title": "Cable tray, single conductors 250 through 900 kcmil", "lines": [46851, 46867], "scan_pages": [850],
+      "exercises": ["cable tray width by allowable area (392.22(B)(1)(b), Table 392.22(B)(1) Col. 1)", "Chapter 9 Table 5 area"],
+      "capability": "not planned: cable tray (392); Ch9-T5 data checks the area", "drivable": "inputs complete",
+      "given": {"cable": "THHN 500 kcmil", "area_in2": 0.707, "count": 9, "area_source": "Chapter 9 Table 5",
+                "table_d13d": {"columns": ["width_in", "allowable_area_in2"], "rows": [[6, 6.5], [9, 9.5], [12, 13.0], [18, 19.5], [24, 26.0], [30, 32.5], [36, 39.0]], "scan_page": 850}},
+      "results": {"total_area_in2": {"value": 6.36, "unit": "in2", "line": 46865, "cites": []}, "allowable_area_used_in2": {"value": 6.5, "unit": "in2", "line": 46865, "cites": ["Table 392.22(B)(1) Col. 1"]}, "tray_width_in": {"value": 6, "unit": "in", "line": 46865, "cites": []}},
+      "table_values": [
+        {"kind": "wire_area", "table": "Ch9-T5", "family": "THHN", "size": "500", "value": 0.707, "scan_page": 850},
+        {"kind": "not_in_data", "table": "Table 392.22(B)(1) Col. 1", "what": "7 rows as excerpted in Table D13(d)", "scan_page": 850}
+      ],
+      "flags": []
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+method,printed,pri_ge9,pri_ge9_note,pri_lt9,pri_lt9_note,pri_lt2,pri_lt2_note,sec_ge9,sec_ge9_note,sec_lt9,sec_lt9_note,xcheck
+primary_only,Primary only protection,125,1,167,,300,,not_required,,not_required,,from_scan_r1+r2_ok
+primary_and_secondary,Primary and secondary protection,250,3,250,3,250,3,125,1,167,,from_scan_r1+r2_ok

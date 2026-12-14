@@ -1,0 +1,8 @@
+key,motor_type,nontime_delay_fuse,dual_element_fuse,instantaneous_trip_breaker,inverse_time_breaker,xcheck
+single_phase,Single-phase motors,300,175,800,250,from_scan+scan_ok
+ac_polyphase_other_than_wound_rotor,AC polyphase motors other than wound-rotor,300,175,800,250,from_scan+scan_ok
+squirrel_cage_other_than_design_b,Squirrel cage — other than Design B energy-efficient — and Design B premium efficiency,300,175,800,250,from_scan+scan_ok
+design_b_energy_efficient_premium,Design B energy-efficient and Design B premium efficiency,300,175,1100,250,from_scan+scan_ok
+synchronous,Synchronous,300,175,800,250,from_scan+scan_ok
+wound_rotor,Wound-rotor,150,150,800,150,from_scan+scan_ok
+dc_constant_voltage,DC (constant voltage),150,150,250,150,from_scan+scan_ok

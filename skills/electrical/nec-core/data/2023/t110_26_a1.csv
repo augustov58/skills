@@ -1,0 +1,4 @@
+volts_lo,volts_hi,cond1_in,cond2_in,cond3_in,xcheck
+0,150,36,36,36,from_scan_r1+r2_ok
+151,600,36,42,48,from_scan_r1+r2_ok
+601,1000,36,48,60,from_scan_r1+r2_ok

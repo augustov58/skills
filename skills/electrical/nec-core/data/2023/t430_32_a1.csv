@@ -1,0 +1,4 @@
+key,min_service_factor,max_temp_rise_c,pct,xcheck
+service_factor,1.15,,125,from_scan_r1+r2_ok
+temp_rise,,40,125,from_scan_r1+r2_ok
+all_other,,,115,from_scan_r1+r2_ok
