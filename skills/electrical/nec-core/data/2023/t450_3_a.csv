@@ -1,0 +1,6 @@
+location,impedance,z_over_pct,z_max_pct,pri_cb,pri_cb_note,pri_fuse,pri_fuse_note,sec_hv_cb,sec_hv_cb_note,sec_hv_fuse,sec_hv_fuse_note,sec_lv,sec_lv_note,xcheck
+any,Not more than 6%,,6,600,1,300,1,300,1,250,1,125,1,from_scan_r1+r2_ok
+any,More than 6% and not more than 10%,6,10,400,1,300,1,250,1,225,1,125,1,from_scan_r1+r2_ok
+supervised,Any,,,300,1,250,1,not_required,,not_required,,not_required,,from_scan_r1+r2_ok
+supervised,Not more than 6%,,6,600,,300,,300,5,250,5,250,5,from_scan_r1+r2_ok
+supervised,More than 6% and not more than 10%,6,10,400,,300,,250,5,225,5,250,5,from_scan_r1+r2_ok

@@ -1,0 +1,4 @@
+voltage_to_ground,condition_1,condition_2,condition_3
+0-150,900 mm (3 ft),900 mm (3 ft),900 mm (3 ft)
+151-600,900 mm (3 ft),1.0 m (3 ft 6 in.),1.2 m (4 ft)
+601-1000,900 mm (3 ft),1.2 m (4 ft),1.5 m (5 ft)

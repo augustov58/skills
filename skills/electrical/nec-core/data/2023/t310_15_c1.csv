@@ -1,0 +1,7 @@
+ccc_lo,ccc_hi,pct,xcheck
+4,6,80,ocr_exact+scan_ok
+7,9,70,ocr_exact+scan_ok
+10,20,50,ocr_exact+scan_ok
+21,30,45,ocr_exact+scan_ok
+31,40,40,ocr_exact+scan_ok
+41,9999,35,ocr_gapped+scan_ok

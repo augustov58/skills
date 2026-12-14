@@ -1,0 +1,8 @@
+motor_type,nontime_delay_fuse,dual_element_fuse,instantaneous_trip_breaker,inverse_time_breaker
+Single-phase motors,300,175,800,250
+AC polyphase motors other than wound-rotor,300,175,800,250
+Squirrel cage — other than Design B energy-efficient — and Design B premium efficiency,300,175,800,250
+Design B energy-efficient and Design B premium efficiency,300,175,1100,250
+Synchronous,300,175,800,250
+Wound-rotor,150,150,800,150
+DC (constant voltage),150,150,250,150

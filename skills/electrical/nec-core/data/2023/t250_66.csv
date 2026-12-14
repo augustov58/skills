@@ -1,0 +1,8 @@
+cu_upto,al_upto,gec_cu,gec_al,xcheck
+2,1/0,8,6,ocr_exact+scan_ok
+1/0,3/0,6,4,ocr_gapped+scan_ok
+3/0,250,4,2,ocr_exact+scan_ok
+350,500,2,1/0,ocr_gapped+scan_ok
+600,900,1/0,3/0,ocr_gapped+scan_ok
+1100,1750,2/0,4/0,ocr_exact+scan_ok
+over,over,3/0,250,ocr_gapped+scan_ok

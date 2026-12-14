@@ -1,0 +1,4 @@
+n_conductors,pct,xcheck
+1,53,no_ocr+scan_ok
+2,31,no_ocr+scan_ok
+over2,40,ocr_exact+scan_ok

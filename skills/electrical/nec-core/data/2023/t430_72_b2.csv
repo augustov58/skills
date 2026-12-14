@@ -1,0 +1,7 @@
+size_awg,a_separate_cu,a_separate_al,b_within_enclosure_cu,b_within_enclosure_al,c_beyond_enclosure_cu,c_beyond_enclosure_al,xcheck
+18,7,,25,,7,,from_scan_r1+r2_ok
+16,10,,40,,10,,from_scan_r1+r2_ok
+14,note1,,100,,45,,from_scan_r1+r2_ok
+12,note1,note1,120,100,60,45,from_scan_r1+r2_ok
+10,note1,note1,160,140,90,75,from_scan_r1+r2_ok
+larger_than_10,note1,note1,note2,note2,note3,note3,from_scan_r1+r2_ok

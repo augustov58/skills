@@ -1,0 +1,8 @@
+{"tables": {
+ "110.26(A)(1)": {"file": "t110_26_a1.csv", "title": "Working spaces, minimum clear depth by nominal voltage to ground and Condition 1/2/3 (inches)", "nec_page": "70-68", "scan_pages": [71], "status": "provisional", "verified_by": null, "verified_on": null},
+ "310.15(B)(1)(2)": {"file": "t310_15_b1_2.csv", "title": "Ambient temperature correction factors, 40C base (60C to 250C conductors)", "nec_page": "70-185", "scan_pages": [188], "status": "provisional", "verified_by": null, "verified_on": null},
+ "310.17": {"file": "t310_17.csv", "title": "Ampacities of single-insulated conductors in free air, 30C ambient", "nec_page": "70-188", "scan_pages": [191], "status": "provisional", "verified_by": null, "verified_on": null},
+ "430.72(B)(2)": {"file": "t430_72_b2.csv", "title": "Motor control circuit conductors, maximum OCPD rating in amperes (Columns A, B, C; noteN = see table note N)", "nec_page": "70-353", "scan_pages": [356], "status": "provisional", "verified_by": null, "verified_on": null},
+ "430.251(A)": {"file": "t430_251_a.csv", "title": "Single-phase locked-rotor current conversion by horsepower and voltage", "nec_page": "70-364", "scan_pages": [367], "status": "provisional", "verified_by": null, "verified_on": null},
+ "430.251(B)": {"file": "t430_251_b.csv", "title": "Polyphase Design B, C, D maximum locked-rotor current conversion by horsepower and voltage", "nec_page": "70-365", "scan_pages": [368], "status": "provisional", "verified_by": null, "verified_on": null}
+}}

@@ -1,0 +1,13 @@
+detail,variant,label_as_printed,ducts_or_cables_drawn,arrangement,envelope_mm,envelope_in,horiz_center_spacing_mm,horiz_center_spacing_in,vert_center_spacing_mm,vert_center_spacing_in,spacing_between_groups_mm,spacing_between_groups_in,max_depth_to_top_mm_from_note,max_depth_to_top_in_from_note
+1,,Electrical duct bank; One electrical duct,1 duct with cable,single duct in square envelope,290 x 290,11.5 x 11.5,,,,,,,750,30
+2,a,Electrical duct bank; Three electrical ducts,3 ducts with cables + 1 empty duct drawn,2 x 2 square grid,475 x 475,19 x 19,190,7.5,190,7.5,,,750,30
+2,b (or),Electrical duct bank; Three electrical ducts,3 ducts with cables,1 horizontal row of 3,675 x 290,27 x 11.5,190;190,7.5;7.5,,,,,750,30
+3,a,Electrical duct bank; Six electrical ducts,6 ducts with cables,2 columns x 3 rows (tall),475 x 675,19 x 27,190,7.5,190;190,7.5;7.5,,,750,30
+3,b (or),Electrical duct bank,6 ducts with cables,3 columns x 2 rows (wide),675 x 475,27 x 19,190;190,7.5;7.5,190,7.5,,,750,30
+4,,Electrical duct bank; Nine electrical ducts,9 ducts with cables,3 columns x 3 rows,675 x 675,27 x 27,190;190,7.5;7.5,190;190,7.5;7.5,,,750,30
+5,,Buried 3 conductor cable,1 cable,single direct-buried cable,,,,,,,,,900,36
+6,,Buried 3 conductor cables,2 cables,2 direct-buried cables side by side,,,600,24,,,,,900,36
+7,,Buried triplexed cables (1 circuit),1 triplexed group (3 conductors),one triplex bundle,,,,,,,,,900,36
+8,,Buried triplexed cables (2 circuits),2 triplexed groups,two triplex bundles side by side,,,,,,,600,24,900,36
+9,,Buried single-conductor cables (1 circuit),3 single-conductor cables,1 horizontal row of 3,,,190;190,7.5;7.5,,,,,900,36
+10,,Buried single-conductor cables (2 circuits),6 single-conductor cables,2 groups of 3 in one horizontal row,,,190;190 (each group),7.5;7.5 (each group),,,600,24,900,36

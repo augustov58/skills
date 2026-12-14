@@ -1,0 +1,4 @@
+{"tables": {
+  "430.32(A)(1)": {"file": "t430_32_a1.csv", "title": "Separate motor overload device, maximum trip or rating, percent of nameplate full-load current (untitled inline table in 430.32(A)(1))", "nec_page": "70-346", "scan_pages": [349], "status": "provisional", "verified_by": null, "verified_on": null},
+  "430.32(C)":    {"file": "t430_32_c.csv",  "title": "Overload device trip current when the 430.32(A)(1) value will not start the motor or carry the load, percent of nameplate full-load current (untitled inline table in 430.32(C))", "nec_page": "70-347", "scan_pages": [350], "status": "provisional", "verified_by": null, "verified_on": null}
+}}
