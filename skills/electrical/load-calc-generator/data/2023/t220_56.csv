@@ -1,0 +1,7 @@
+units_lo,units_hi,pct,xcheck
+1,1,100,from_scan_r1
+2,2,100,from_scan_r1
+3,3,90,from_scan_r1
+4,4,80,from_scan_r1
+5,5,70,from_scan_r1
+6,,65,from_scan_r1

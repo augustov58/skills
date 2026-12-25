@@ -1,0 +1,10 @@
+occupancy,over_va,upto_va,pct,xcheck
+Dwelling units,0,3000,100,from_scan_r1
+Dwelling units,3000,120000,35,from_scan_r1
+Dwelling units,120000,,25,from_scan_r1
+"Hotels and motels, including apartment houses without provision for cooking by tenants",0,20000,60,from_scan_r1
+"Hotels and motels, including apartment houses without provision for cooking by tenants",20000,100000,50,from_scan_r1
+"Hotels and motels, including apartment houses without provision for cooking by tenants",100000,,35,from_scan_r1
+Warehouses (storage),0,12500,100,from_scan_r1
+Warehouses (storage),12500,,50,from_scan_r1
+All others,0,,100,from_scan_r1
