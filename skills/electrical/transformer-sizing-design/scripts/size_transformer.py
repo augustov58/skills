@@ -4,6 +4,9 @@ size_transformer.py - Deterministic dry-type transformer sizer (NEC 2023).
 
 Single source of truth for the numbers in the transformer-sizing-design skill.
 
+NEC table values (240.6(A), 250.66, 250.102(C)(1), 250.122, 310.16, Chapter 9 Table 8)
+are read from the nec-core skill, which must be installed. See necdata.py.
+
 Encodes:
   * FLA, standard-kVA rounding (next NEMA size, with spare-capacity factor)
   * Table 450.3(B) OCPD logic with the 9A / 2A branches and the Note-1
@@ -45,88 +48,71 @@ All flags: --help
 """
 import argparse
 import math
+import os
+import sys
 
-SIZER_VERSION = "2.0.0-coupled-ocpd+riser (2026-06-18)"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import necdata
+
+SIZER_VERSION = "2.1.0-nec-core-tables (2026-12-25)"
 
 # ---- Standard ratings ---------------------------------------------------------
 STD_KVA_3PH = [15, 30, 45, 75, 112.5, 150, 225, 300, 500, 750, 1000, 1500, 2000, 2500]
 STD_KVA_1PH = [15, 25, 37.5, 50, 75, 100, 167, 250, 333, 500, 667, 833]
-# NEC 240.6(A) standard OCPD ampere ratings
-STD_OCPD = [15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 125, 150,
-            175, 200, 225, 250, 300, 350, 400, 450, 500, 600, 700, 800, 1000,
-            1200, 1600, 2000, 2500, 3000, 4000, 5000, 6000]
 
-# ---- Ampacity, Table 310.16 (60C / 75C, copper / aluminum) --------------------
-# (label, cu60, cu75, al60, al75).  FIRST-PASS sizing only; real designs verify
-# the full table with derating (310.15).  None = size not rated at that temp/metal.
-AMPACITY = [
-    ("14 AWG",   15,  20,  None, None),
-    ("12 AWG",   20,  25,  15,   20),
-    ("10 AWG",   30,  35,  25,   30),
-    ("8 AWG",    40,  50,  30,   40),
-    ("6 AWG",    55,  65,  40,   50),
-    ("4 AWG",    70,  85,  55,   65),
-    ("3 AWG",    85,  100, 65,   75),
-    ("2 AWG",    95,  115, 75,   90),
-    ("1 AWG",    110, 130, 85,   100),
-    ("1/0 AWG",  125, 150, 100,  120),
-    ("2/0 AWG",  145, 175, 115,  135),
-    ("3/0 AWG",  165, 200, 130,  155),
-    ("4/0 AWG",  195, 230, 150,  180),
-    ("250 kcmil", 215, 255, 170, 205),
-    ("300 kcmil", 240, 285, 195, 230),
-    ("350 kcmil", 260, 310, 210, 250),
-    ("400 kcmil", 280, 335, 225, 270),
-    ("500 kcmil", 320, 380, 260, 310),
-    ("600 kcmil", 355, 420, 285, 340),
-    ("700 kcmil", 385, 460, 315, 375),
-    ("750 kcmil", 400, 475, 320, 385),
-    ("800 kcmil", 410, 490, 330, 395),
-    ("1000 kcmil", 455, 545, 375, 445),
-]
-# small-conductor rule 240.4(D): hard OCPD caps regardless of ampacity column
-SMALL_COND_MAX = {"14 AWG": 15, "12 AWG": 20, "10 AWG": 30}
+# ---- NEC tables, read from nec-core by load_tables() --------------------------
+# This file holds no copy of a code table. What stays here is this skill's own choice
+# of single-conductor sizes to consider; parallel sets are flagged above the last one.
+# FIRST-PASS sizing only; real designs verify the full table with derating (310.15).
+SIZES = ["14", "12", "10", "8", "6", "4", "3", "2", "1", "1/0", "2/0", "3/0", "4/0",
+         "250", "300", "350", "400", "500", "600", "700", "750", "800", "1000"]
+STD_OCPD = []           # Table 240.6(A)
+AMPACITY = []           # Table 310.16: (label, cu60, cu75, al60, al75); None = not in the table
+SMALL_COND_MAX = {}     # 240.4(D): (material, label) -> device limit, whatever the ampacity
+CMIL = {}               # Chapter 9 Table 8: label -> circular mils
+CMIL_ORDER = []
+T250_SHARED_ROWS = []   # rows common to Tables 250.66 and 250.102(C)(1), see load_tables()
+T250_66_ABOVE = ()      # last row of 250.66: it stops flat; it never escalates
+T250_122 = []           # Table 250.122: (device rating, cu, al)
+SBJ_PCT_ABOVE = 0.125   # 250.102(C)(1) Note 1: 12-1/2 percent
 
-# ---- GEC, Table 250.66 (by largest ungrounded conductor area) -----------------
-# Chapter 9, Table 8 -- circular mil area. 250 kcmil and up are n x 1000 by
-# definition (the printed table em-dashes those cells; that is not missing data).
-CMIL = {
-    "14 AWG": 4110, "12 AWG": 6530, "10 AWG": 10380, "8 AWG": 16510,
-    "6 AWG": 26240, "4 AWG": 41740, "3 AWG": 52620, "2 AWG": 66360,
-    "1 AWG": 83690, "1/0 AWG": 105600, "2/0 AWG": 133100, "3/0 AWG": 167800,
-    "4/0 AWG": 211600,
-}
-for _k in (250, 300, 350, 400, 500, 600, 700, 750, 800, 900, 1000, 1250, 1500, 1750, 2000):
-    CMIL["%d kcmil" % _k] = _k * 1000
-CMIL_ORDER = sorted(CMIL, key=lambda s: CMIL[s])
 
-# Table 250.66 and Table 250.102(C)(1) are numerically IDENTICAL for every row
-# through "Over 600 through 1100" copper -- verified against the 2023 text. They
-# diverge only ABOVE that row, so the shared rows live here once and the two
-# lookups differ only in what they do when they fall off the end.
-# Columns: (largest ungrounded Cu, largest ungrounded Al, value Cu, value Al)
-T250_SHARED_ROWS = [
-    ("2 AWG",      "1/0 AWG",    "8 AWG",   "6 AWG"),
-    ("1/0 AWG",    "3/0 AWG",    "6 AWG",   "4 AWG"),
-    ("3/0 AWG",    "250 kcmil",  "4 AWG",   "2 AWG"),
-    ("350 kcmil",  "500 kcmil",  "2 AWG",   "1/0 AWG"),
-    ("600 kcmil",  "900 kcmil",  "1/0 AWG", "3/0 AWG"),
-    ("1100 kcmil", "1750 kcmil", "2/0 AWG", "4/0 AWG"),
-]
-T250_66_ABOVE = ("3/0 AWG", "250 kcmil")   # 250.66 stops flat; it never escalates
-SBJ_PCT_ABOVE = 0.125                      # 250.102(C)(1) Note 1: 12-1/2 percent
+def _label(size):
+    """nec-core '4/0' or '250' -> '4/0 AWG' or '250 kcmil'."""
+    return size + (" kcmil" if size.isdigit() and int(size) >= 250 else " AWG")
 
-# Table 250.122 -- minimum EGC by the rating of the OCPD ahead of the equipment.
-T250_122 = [
-    (15, "14 AWG", "12 AWG"), (20, "12 AWG", "10 AWG"), (60, "10 AWG", "8 AWG"),
-    (100, "8 AWG", "6 AWG"), (200, "6 AWG", "4 AWG"), (300, "4 AWG", "2 AWG"),
-    (400, "3 AWG", "1 AWG"), (500, "2 AWG", "1/0 AWG"), (600, "1 AWG", "2/0 AWG"),
-    (800, "1/0 AWG", "3/0 AWG"), (1000, "2/0 AWG", "4/0 AWG"),
-    (1200, "3/0 AWG", "250 kcmil"), (1600, "4/0 AWG", "350 kcmil"),
-    (2000, "250 kcmil", "400 kcmil"), (2500, "350 kcmil", "600 kcmil"),
-    (3000, "400 kcmil", "600 kcmil"), (4000, "500 kcmil", "750 kcmil"),
-    (5000, "700 kcmil", "1250 kcmil"), (6000, "800 kcmil", "1250 kcmil"),
-]
+
+def load_tables():
+    """Fill the tables above from nec-core. Returns the provenance line."""
+    t, small, _ = necdata.load()
+
+    def amp(size, material, temp):
+        try:
+            v = t.ampacity(size, material, temp)[0]
+        except LookupError:
+            return None
+        return int(v) if v == int(v) else v
+    STD_OCPD[:] = t.std_ocpd()
+    AMPACITY[:] = [(_label(s), amp(s, "cu", 60), amp(s, "cu", 75), amp(s, "al", 60), amp(s, "al", 75))
+                   for s in SIZES]
+    SMALL_COND_MAX.clear()
+    SMALL_COND_MAX.update({(m, _label(s)): a for m, d in small.items() for s, a in d.items()})
+    CMIL.clear()
+    CMIL.update({_label(r["size"]): int(r["cmil"]) for r in t.rows("Ch9-T8") if r["size"] not in ("18", "16")})
+    CMIL_ORDER[:] = sorted(CMIL, key=lambda k: CMIL[k])
+    # 250.66 and 250.102(C)(1) print the same sizes in every row but the last, so one walk
+    # serves both and they differ only above it. Checked here, not assumed.
+    gec = [(r["cu_upto"], r["al_upto"], r["gec_cu"], r["gec_al"]) for r in t.rows("250.66")]
+    sbj = [(r["cu_upto"], r["al_upto"], r["cu"], r["al"]) for r in t.rows("250.102(C)(1)")]
+    if gec[:-1] != sbj[:-1] or gec[-1][0] != "over" or sbj[-1][0] != "over":
+        raise SystemExit("ERROR: Tables 250.66 and 250.102(C)(1) in nec-core no longer share their rows; "
+                         "size_transformer.py has to be updated.")
+    T250_SHARED_ROWS[:] = [tuple(_label(x) for x in r) for r in gec[:-1]]
+    global T250_66_ABOVE
+    T250_66_ABOVE = (_label(gec[-1][2]), _label(gec[-1][3]))
+    T250_122[:] = [(int(r["ocpd"]), _label(r["cu"]), _label(r["al"])) for r in t.rows("250.122")]
+    return necdata.provenance(t)
+
 
 _COL = {("cu", 60): 1, ("cu", 75): 2, ("al", 60): 3, ("al", 75): 4}
 
@@ -187,15 +173,15 @@ def largest_ampacity(conductor, term):
 def max_ocpd_for_conductor(label, conductor, term):
     """240.4(B): the next standard OCPD at or above the conductor ampacity is
     permitted (<=800A, not for receptacle branch circuits). 240.4(D) caps for
-    14/12/10 AWG override."""
+    14/12/10 AWG copper and 12/10 AWG aluminum override."""
     amps = ampacity_of(label, conductor, term)
     if amps is None:
         return 0
     allowed = round_up_std(amps, STD_OCPD)
     if allowed > 800:
         allowed = round_down_std(amps, STD_OCPD)
-    if label in SMALL_COND_MAX:
-        allowed = min(allowed, SMALL_COND_MAX[label])
+    if (conductor, label) in SMALL_COND_MAX:
+        allowed = min(allowed, SMALL_COND_MAX[(conductor, label)])
     return allowed
 
 
@@ -503,7 +489,7 @@ def main():
                         "pass 'no' for a Y-Y with a factory H0-X0 neutral link")
     args = p.parse_args()
 
-    assumptions, flags = [], []
+    assumptions, flags = [load_tables()], []
 
     # --- load -> demand kVA --------------------------------------------------
     cont_sec_amps = None

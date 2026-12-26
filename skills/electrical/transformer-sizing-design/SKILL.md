@@ -1,9 +1,11 @@
 ---
 name: transformer-sizing-design
-description: "Size and design a complete dry-type transformer installation for a commercial or industrial building per NEC 2023 (Articles 450.3, 450.21, 240.21(C), 250.30, 408.36). Use whenever the user wants to size a transformer, select a kVA rating, design a step-down (e.g. 480V to 208Y/120V), pick primary or secondary overcurrent protection, size a transformer feeder or secondary tap conductors, apply the tap rules to a transformer secondary, ground a separately derived system, choose a K-factor for nonlinear loads, or check transformer clearance, ventilation, room, or vault requirements. Trigger even on partial asks like 'what size transformer for a 200A panel', 'size the OCPD for a 75 kVA xfmr', or when the user uploads a panel schedule and wants a transformer fed from it. This skill is INTAKE-DRIVEN: it asks for the inputs that change the code outcome before producing numbers, so it never silently guesses voltage, phase, load basis, OCPD configuration, or conductor material."
+description: "Size and design a complete dry-type transformer installation for a commercial or industrial building per NEC 2023 (Articles 450.3, 450.21, 240.21(C), 250.30, 408.36). Use whenever the user wants to size a transformer, select a kVA rating, design a step-down (e.g. 480V to 208Y/120V), pick primary or secondary overcurrent protection, size a transformer feeder or secondary tap conductors, apply the tap rules to a transformer secondary, ground a separately derived system, choose a K-factor for nonlinear loads, or check transformer clearance, ventilation, room, or vault requirements. Trigger even on partial asks like 'what size transformer for a 200A panel', 'size the OCPD for a 75 kVA xfmr', or when the user uploads a panel schedule and wants a transformer fed from it. This skill is INTAKE-DRIVEN: it asks for the inputs that change the code outcome before producing numbers, so it never silently guesses voltage, phase, load basis, OCPD configuration, or conductor material. Needs the nec-core skill."
 ---
 
 # Transformer Sizing & Installation Design (NEC 2023)
+
+> **Requires the nec-core skill.** The sizer reads Tables 240.6(A), 250.66, 250.102(C)(1), 250.122 and 310.16 and Chapter 9 Table 8 from [nec-core](https://github.com/augustov58/skills/tree/main/skills/electrical/nec-core), installed next to this skill (or at the path in `NEC_CORE`). If it is missing or too old the script stops and says so: tell the user to install or update nec-core. Never replace the missing values from memory.
 
 Sizing a transformer is not one number. It is a chain of coupled decisions where one early assumption silently changes a downstream code result. The classic errors all come from skipping the intake: assuming primary-only protection when the design has a secondary main (wrong OCPD column), assuming copper when the contractor buys aluminum (wrong wire size), applying a power factor to a load that was already in kVA (oversized unit), or treating a wye-wye with a bonded neutral as a separately derived system when it is not (wrong grounding scheme entirely).
 
@@ -67,7 +69,7 @@ Size from a known kVA with `--kva 75`, from kW with `--load-kw 60 --pf 0.9`, or 
 
 The script prints every intermediate value (FLA, raw %, the standard size it rounded to, the table cell) plus an **ASSUMPTIONS** block and a **FLAGS / VERIFY** block. **Read the assumptions and flags back to the user.** If any assumption is wrong, rerun. Never paste a bare number — show the rule next to it.
 
-Standard 3φ kVA: 15 30 45 75 112.5 150 225 300 500 750 1000 1500 2000 2500. Standard OCPD per 240.6(A): 15 20 25 30 35 40 45 50 60 70 80 90 100 110 125 150 175 200 225 250 300 …
+Standard 3φ kVA: 15 30 45 75 112.5 150 225 300 500 750 1000 1500 2000 2500. Standard OCPD ratings come from Table 240.6(A) in nec-core; the 2023 table starts at 10 A.
 
 ---
 
@@ -127,4 +129,6 @@ The SVG shows source panel → primary feeder → primary OCPD → delta-wye tra
 
 ## Scripts
 - `scripts/size_transformer.py` — Deterministic sizer; the single source of truth for numbers. Always run it. `--format json` emits the machine dict.
+- `scripts/necdata.py` — Finds nec-core and reads the NEC tables. This skill keeps no copy of them.
 - `scripts/draw_riser.py` — Reads the sizer's `--format json` (stdin or `--in`) and writes a one-line/riser SVG to `--out`. Computes nothing itself, so it always matches the schedule.
+- `tests/` — `python3 -m unittest discover -s tests`, after any change here or to the nec-core tables.

@@ -1,9 +1,11 @@
 ---
 name: short-circuit-voltage-drop
-description: "Calculate available short-circuit (fault) current point-to-point and steady-state voltage drop for commercial and industrial power systems, per the Bussmann/Eaton SPD method and NEC 2023 (110.9, 110.10, 110.24, 240.86, 240.4(D), 310.14, 647.4(D)). Use whenever the user wants available fault current at a panel, switchboard, MCC, or transformer secondary; needs to check a breaker or fuse interrupting rating (AIC/AIR) against the fault current; needs the field-marked fault current for service equipment; is evaluating a series rating; wants voltage drop on a feeder or branch circuit; wants the smallest wire that holds 3% (or 1.5% for sensitive electronic equipment); or needs a conductor upsized for a long run. Trigger even on partial asks like 'what's my AIC at panel LP-1', 'is 22k enough', 'how much voltage drop on 250 feet of 4/0', or when the user pastes a one-line and asks for fault currents at each bus. This skill is INTAKE-DRIVEN: it asks for the inputs that change the answer before producing numbers, so it never silently guesses transformer impedance, raceway type, conductor arrangement, fault type, or which worst case is wanted."
+description: "Calculate available short-circuit (fault) current point-to-point and voltage drop for commercial and industrial power systems, per the Bussmann/Eaton SPD method and NEC 2023 (110.9, 110.10, 110.24, 240.86, 310.14, 647.4(D)). Use whenever the user wants fault current at a panel, switchboard, MCC, or transformer secondary; a breaker or fuse interrupting rating (AIC/AIR) checked; the field-marked fault current for service equipment; a series rating evaluated; voltage drop on a feeder or branch circuit; the smallest wire that holds 3% (or 1.5% for sensitive electronic equipment); or a conductor upsized for a long run. Trigger even on partial asks like 'what's my AIC at panel LP-1', 'is 22k enough', 'how much voltage drop on 250 feet of 4/0', or a pasted one-line. INTAKE-DRIVEN: asks for inputs that change the answer (transformer impedance, raceway, conductor arrangement, fault type, worst case) and never guesses them. Voltage drop needs the nec-core skill for ampacity; fault current does not."
 ---
 
 # Short-Circuit & Voltage Drop (Bussmann SPD method, NEC 2023)
+
+> **Voltage drop requires the nec-core skill.** `voltage_drop.py` reads ampacity, ambient correction, conductor-count adjustment and the 240.4(D) limits from [nec-core](https://github.com/augustov58/skills/tree/main/skills/electrical/nec-core), installed next to this skill (or at the path in `NEC_CORE`). If it is missing or too old the script stops and says so: tell the user to install or update nec-core, and never replace the missing values from memory. **`short_circuit.py` works without it**: it uses only the Bussmann handbook data in this skill.
 
 Two calculations that share the same inputs and the same failure mode. A fault-current
 number that is too low buys a breaker that will not clear; a number that is too high buys
@@ -94,7 +96,7 @@ your own reasoning.**
 
 ## Step 1 — Run the calculators. Don't hand-calculate.
 
-Both scripts are stdlib Python 3, no dependencies, and print every intermediate value plus
+Both scripts are stdlib Python 3, install nothing, and print every intermediate value plus
 an **ASSUMPTIONS** block and a **FLAGS / VERIFY** block.
 
 ```bash
@@ -226,7 +228,8 @@ X3 rises to about 41,000 A"). If a series rating or ground-fault question is in 
 
 Method and tables: Eaton/Bussmann SPD, **2014** edition. Code citations: **NEC 2023**. The
 handbook prints the pre-2020 Article 310 numbering (310.15(B)(16), 310.15(B)(2)(a)); the
-values are unchanged but the designations moved — see `references/tables-and-errata.md` §6.
+designations moved, and ten of the ampacities it prints are not the 2023 values — see
+`references/tables-and-errata.md` §6. Ampacity therefore comes from nec-core, not the handbook.
 The NEC Handbook PDF in this vault is the **2017** edition; do not quote section numbers
 from it as current. If the AHJ adopts a different cycle, confirm the changed sections.
 
@@ -238,7 +241,9 @@ from it as current. If the AHJ adopts a different cycle, confirm the changed sec
 
 ## Scripts
 
-- `scripts/spd_tables.py` — Data only, no logic. Both calculators import it, so they can never disagree about a "C" value or an ampacity. Not run directly.
+- `scripts/spd_tables.py` — Handbook data only, no logic and no NEC tables. Both calculators import it, so they can never disagree about a handbook value. Not run directly.
+- `scripts/necdata.py` — Finds nec-core and reads the NEC values for `voltage_drop.py`. This skill keeps no copy of them.
 - `scripts/short_circuit.py` — Point-to-point fault current; the single source of truth for those numbers. Always run it. Flags for one hop, `--system` JSON for a cascade, `--format json` emits the machine dict.
 - `scripts/voltage_drop.py` — Volt-loss calculation and minimum-wire-size selection, with the ampacity check built in. Always run it. `--format json` emits the machine dict.
 - `scripts/verify_spd.py` — Regression harness: reproduces all 40 values the handbook prints. Run after any table edit, and to demonstrate the numbers are trustworthy.
+- `tests/` — `python3 -m unittest discover -s tests`, after any change here or to the nec-core tables.
