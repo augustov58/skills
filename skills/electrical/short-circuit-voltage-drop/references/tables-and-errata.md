@@ -24,10 +24,10 @@ handbook, pages 241–245.
 | `C_VALUES` | Table 4, p.242 | 504 conductor "C" constants: Cu/Al × single/cable × steel/non-magnetic × 600 V/5 kV/15 kV × 21 sizes |
 | `BUSWAY_C` | Table 5, p.242 | 60 busway "C" constants, 225 A through 4000 A |
 | `FAULT_TYPE_PERCENT` | Table 3, p.241 | Other fault types as a percent of the 3-phase bolted value |
-| `VOLT_LOSS` | Tables A/B, pp.244–245 | 1,148 cells: ampacity (60/75/90 °C), DC volt loss, and 3-phase and 1-phase volt loss at five power factors |
-| `SMALL_CONDUCTOR_LIMIT` | Table A/B footnote | NEC 240.4(D) OCPD caps |
-| `AMBIENT_CORRECTION` | NEC Table 310.15(B)(1) | Ambient correction, 30 °C base |
-| `CCC_ADJUSTMENT` | NEC Table 310.15(C)(1) | More than three current-carrying conductors |
+| `VOLT_LOSS` | Tables A/B, pp.244–245 | 902 cells: DC volt loss, and 3-phase and 1-phase volt loss at five power factors. The ampacity columns are left out, see §6 |
+
+NEC values are **not** encoded here. `necdata.py` reads Table 310.16, Table 310.15(B)(1)(1),
+Table 310.15(C)(1) and the 240.4(D) limits from the nec-core skill.
 
 Table 2 ("M" multiplier) is **not** encoded. It is a lookup table for `M = 1/(1+f)`, which
 the scripts compute directly and exactly. Encoding it would only introduce rounding.
@@ -129,20 +129,39 @@ worst failure mode a fault calculator has.
 
 ## 6. Edition drift — 2014 handbook vs 2023 NEC
 
-The handbook is 2014-vintage and prints the pre-2020 Article 310 numbering. The **values**
-are unchanged in the 2023 cycle for every size encoded here; only the designations moved.
+The handbook is 2014-vintage and prints the pre-2020 Article 310 numbering.
 
 | Handbook prints (2014) | 2023 NEC |
 |---|---|
 | Table 310.15(B)(16) | **Table 310.16** |
-| 310.15(B)(2)(a) — ambient correction | **Table 310.15(B)(1)**, rule at 310.14(B) |
-| 310.15(B)(3)(a) — more than 3 CCCs | **Table 310.15(C)(1)**, rule at 310.14(C)(1) |
-| 310.15(B)(2)(b) — 40 °C ambient | **Table 310.15(B)(2)** |
+| 310.15(B)(2)(a) — ambient correction | **Table 310.15(B)(1)(1)**, rule at 310.15(B)(1) |
+| 310.15(B)(3)(a) — more than 3 CCCs | **Table 310.15(C)(1)** |
+| 310.15(B)(2)(b) — 40 °C ambient | **Table 310.15(B)(1)(2)** |
 
-The handbook's "Room Temperature Affects Ratings" table stops at 80 °C and omits the rows
-below 30 °C. `AMBIENT_CORRECTION` in the module carries the **full** NEC Table 310.15(B)(1)
-including the 10–29 °C correction factors above 1.0, because a cold ambient legitimately
-increases ampacity and the handbook's abbreviated table would silently forfeit it.
+**Some values differ too.** An earlier version of this file said every value was unchanged. That
+was wrong, and `voltage_drop.py` used the old values until 2026-12-25. Ten ampacities in the
+handbook's Tables A and B, as they were encoded here, are not the 2023 Table 310.16 values
+(checked against the 2023 scan, printed page 70-187):
+
+| Conductor | Column | Was here | NEC 2023 |
+|---|---|---|---|
+| Cu 14 AWG | 60 °C | 20 | **15** |
+| Cu 12 AWG | 60 °C | 25 | **20** |
+| Cu 3 AWG | 90 °C | 110 | **115** |
+| Cu 1 AWG | 90 °C | 150 | **145** |
+| Cu 600 kcmil | 60 °C | 335 | **350** |
+| Al 12 AWG | 60 °C | 20 | **15** |
+| Al 8 AWG | 60 °C | 30 | **35** |
+| Al 6 AWG | 90 °C | 60 | **55** |
+| Al 300 kcmil | 60 °C | 190 | **195** |
+| Al 300 kcmil | 90 °C | 255 | **260** |
+
+The ambient correction table here was also shifted by one row from 11 °C to 25 °C (printed page
+70-185): at 20 °C it gave 1.22 / 1.15 / 1.12 where the code has 1.15 / 1.11 / 1.08, which
+overstated ampacity.
+
+Both tables now come from nec-core. The "C" values and volt-loss figures are handbook data, not NEC
+data, and are unchanged.
 
 The vault's copy of the NEC Handbook is the **2017** edition. Do not quote section numbers
 from it as current — Article 310 was renumbered after it was printed.
