@@ -17,10 +17,11 @@ Encodes:
   * Reverse selection ("How to Select Size of Wire"): smallest conductor whose
     figure is at or below permissible_volt_loss x 1,000,000 / (feet x amperes),
     then re-checked against ampacity so the answer satisfies BOTH constraints.
-  * Ampacity from the same table row (NEC Table 310.16, 60/75/90C columns), with
+  * Ampacity from NEC 2023 Table 310.16 (60/75/90C columns), with
     310.15(B)(1) ambient correction, 310.15(C)(1) conductor-count adjustment,
     110.14(C) termination-temperature limiting, and the 240.4(D) small-conductor
-    OCPD cap.
+    OCPD cap. These values are read from the nec-core skill, which must be
+    installed; the ampacities printed in the 2014 handbook are not used.
   * Power factors between the tabulated 100/90/80/70/60% columns are linearly
     interpolated and the interpolation is stated in ASSUMPTIONS.
 
@@ -55,8 +56,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import spd_tables as T
+import necdata
 
-CALC_VERSION = "1.0.0-spd-2014-volt-loss (2026-08-16)"
+CALC_VERSION = "1.1.0-spd-2014-volt-loss+nec-core-ampacity (2026-12-25)"
 
 PF_COLUMNS = (60, 70, 80, 90, 100)  # ascending, for interpolation
 
@@ -106,7 +108,7 @@ def line_to_neutral(volts_ll, phase):
     return volts_ll / (1.732 if phase == 3 else 2.0)
 
 
-def ampacity_check(material, conduit, size, term_temp, ambient_c, ccc,
+def ampacity_check(nec, material, size, term_temp, ambient_c, ccc,
                    insulation_temp, assumptions, flags):
     """Return (allowed_amps, detail) after 310.15 derating and the 110.14(C) cap.
 
@@ -116,11 +118,10 @@ def ampacity_check(material, conduit, size, term_temp, ambient_c, ccc,
     the other order throws away the 90C headroom the code allows for derating
     and under-sizes the conductor.
     """
-    amps60, amps75, amps90 = T.VOLT_LOSS[material][conduit][size]["ampacity"]
-    by_temp = {60: amps60, 75: amps75, 90: amps90}
+    by_temp = nec.by_temp(material, size)
     base = by_temp[insulation_temp]
-    a_factor = T.ambient_factor(ambient_c, insulation_temp)
-    c_factor = T.ccc_factor(ccc)
+    a_factor = nec.ambient_factor(ambient_c, insulation_temp)
+    c_factor = nec.ccc_factor(ccc)
     derated = base * a_factor * c_factor
     term_cap = by_temp[term_temp]
     allowed = min(derated, term_cap)
@@ -134,11 +135,6 @@ def ampacity_check(material, conduit, size, term_temp, ambient_c, ccc,
                   % (insulation_temp, base, a_factor, c_factor, derated,
                      term_temp, term_cap))
     return allowed, detail
-
-
-def small_conductor_cap(material, size):
-    """NEC 240.4(D) OCPD ceiling for 14/12/10 AWG, or None if the rule is silent."""
-    return T.SMALL_CONDUCTOR_LIMIT.get((material, size))
 
 
 # ---- main ---------------------------------------------------------------------
@@ -209,8 +205,9 @@ def main():
                         "small-conductor cap")
     p.add_argument("--format", choices=["report", "json"], default="report")
     args = p.parse_args()
+    nec = necdata.Ampacity()
 
-    assumptions, flags = [], []
+    assumptions, flags = [necdata.provenance(nec.t)], []
 
     if not 0.60 <= args.pf <= 1.00:
         p.error("--pf must be between 0.60 and 1.00 (SPD Tables A/B stop at 60%); "
@@ -231,10 +228,10 @@ def main():
                                    [])
             vd = volt_loss(fig, args.length_ft, args.amps, args.per_phase)
             amp_ok, amp_detail = ampacity_check(
-                material, conduit, size, args.term_temp, args.ambient_c, args.ccc,
+                nec, material, size, args.term_temp, args.ambient_c, args.ccc,
                 args.insulation_temp, assumptions, flags)
             amp_ok = amp_ok * args.per_phase
-            cap = small_conductor_cap(material, size)
+            cap = nec.small_conductor_limit(material, size)
             ocpd_ok = True
             if args.ocpd is not None and cap is not None and args.ocpd > cap:
                 ocpd_ok = False
@@ -280,7 +277,7 @@ def main():
     vd_percent = vd_volts / args.voltage * 100.0
     total_percent = vd_percent + args.upstream_percent
     allowed, amp_detail = ampacity_check(
-        material, conduit, size, args.term_temp, args.ambient_c, args.ccc,
+        nec, material, size, args.term_temp, args.ambient_c, args.ccc,
         args.insulation_temp, assumptions, flags)
     allowed_total = allowed * args.per_phase
 
@@ -330,7 +327,7 @@ def main():
             "can carry the load (310.14)."
             % (material.upper(), size, allowed_total, args.amps)
         )
-    cap = small_conductor_cap(material, size)
+    cap = nec.small_conductor_limit(material, size)
     if cap is not None:
         if args.ocpd is not None and args.ocpd > cap:
             flags.append(

@@ -140,8 +140,8 @@ and the steps are independent:
 ```
 Step 1  Start from the ampacity of the conductor's OWN INSULATION rating
         (90C for THHN/THWN-2/XHHW-2), Table 310.16.
-        Apply ambient correction   -> Table 310.15(B)(1)   [rule: 310.14(B)]
-        Apply CCC adjustment       -> Table 310.15(C)(1)   [rule: 310.14(C)(1)]
+        Apply ambient correction   -> Table 310.15(B)(1)(1) [rule: 310.15(B)(1)]
+        Apply CCC adjustment       -> Table 310.15(C)(1)     [rule: 310.15(C)(1)]
 
 Step 2  Independently, cap the result at the ampacity from the TERMINATION
         temperature column                                 [rule: 110.14(C)]
