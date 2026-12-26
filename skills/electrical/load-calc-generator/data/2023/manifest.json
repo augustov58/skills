@@ -1,0 +1,52 @@
+{
+ "tables": {
+  "220.42(A)": {
+   "file": "t220_42_a.csv",
+   "title": "General lighting loads by non-dwelling occupancy, minimum unit load",
+   "note": "The 125 percent continuous-load multiplier is already included (table Note): do not apply it again. Note marks: 1 armories and auditoriums = gymnasium; 2 lodge rooms are similar to hotels and motels; 3 industrial commercial loft = manufacturing; 4 banks = office; 5 commercial (storage) garages = parking garage; 6 clubs = restaurant; 7 barber shops and beauty parlors = retail; 8 stores = retail. Rows are occupancy types; the table has no rows for rooms such as corridors, restrooms or electrical rooms.",
+   "nec_page": "70-95",
+   "scan_pages": [
+    98
+   ],
+   "status": "provisional",
+   "verified_by": null,
+   "verified_on": null
+  },
+  "220.45": {
+   "file": "t220_45.csv",
+   "title": "Lighting load demand factors",
+   "note": "Bands are over_va (exclusive) to upto_va (inclusive); empty upto_va = no upper limit. The hotel and motel rows do not apply to feeders or services supplying areas where the entire lighting is likely to be used at one time, as in ballrooms or dining rooms (table footnote).",
+   "nec_page": "70-95",
+   "scan_pages": [
+    98
+   ],
+   "status": "provisional",
+   "verified_by": null,
+   "verified_on": null
+  },
+  "220.47": {
+   "file": "t220_47.csv",
+   "title": "Demand factors for non-dwelling receptacle loads",
+   "note": "For receptacle loads calculated under 220.14(H) and (I). Bands as in 220.45.",
+   "nec_page": "70-95",
+   "scan_pages": [
+    98
+   ],
+   "status": "provisional",
+   "verified_by": null,
+   "verified_on": null
+  },
+  "220.56": {
+   "file": "t220_56.csv",
+   "title": "Demand factors for kitchen equipment, other than dwelling units",
+   "note": "The feeder or service load shall not be less than the sum of the two largest kitchen equipment loads (220.56). Empty units_hi = and over.",
+   "nec_page": "70-98",
+   "scan_pages": [
+    101
+   ],
+   "status": "provisional",
+   "verified_by": null,
+   "verified_on": null
+  }
+ }
+}

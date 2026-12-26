@@ -60,11 +60,13 @@ identical in every case.
 | [transformer-sizing-design](skills/electrical/transformer-sizing-design/) | electrical | Size and design a complete dry-type transformer installation per NEC 2023 — kVA selection, OCPD↔conductor coupling (Table 450.3(B) / 240.4), panel-bus cap, secondary tap rules, SDS grounding, and installation clearances. Intake-driven, with a deterministic sizing calculator and a one-line/riser SVG generator. |
 | [short-circuit-voltage-drop](skills/electrical/short-circuit-voltage-drop/) | electrical | Available fault current point-to-point (Bussmann/Eaton SPD method) and steady-state voltage drop — interrupting-rating checks (110.9), 110.24 field marking, 240.86 series ratings, and volt-loss wire selection with the ampacity check built in. Intake-driven, with a deterministic calculator and a regression harness that reproduces the handbook's own printed examples. |
 | [nec-core](skills/electrical/nec-core/) | electrical | NEC 2023 table data, rule cards and calculators — 38 transcribed tables, 90 rule cards and 20 commands (feeders, schedules, motors, transformers, taps, grounding, fault current, conduit fill, voltage drop, cable tray, duct bank ampacity) so no table value or section number comes from model recall. Tables are provisional until engineer sign-off. See its [README](skills/electrical/nec-core/README.md) and the [test results](https://claude.ai/artifact/BBPMn1iw7uDhoHpdpHQvNj). |
+| [load-calc-generator](skills/electrical/load-calc-generator/) | electrical | NEC 2023 Article 220 non-dwelling load calculation workbook with live formulas: lighting, receptacles, motors and HVAC, kitchen, EV charging, signs. Needs nec-core installed next to it. |
 | [llm-wiki](skills/research/llm-wiki/) | research | Build and maintain a persistent, interlinked markdown knowledge base. Ingest sources, query compiled knowledge, and lint for consistency. Based on [Andrej Karpathy's LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c1b7b1f6c58). |
 | [write-a-skill](skills/productivity/write-a-skill/) | productivity | Create new agent skills with proper structure, progressive disclosure, and bundled resources. Use when you want to create, write, or build a new skill. |
 
-The four electrical skills bundle Python helper scripts that run on the
-standard library alone — no `pip install` needed.
+The electrical skills bundle Python helper scripts that run on the standard
+library alone — no `pip install` needed. The exception is `load-calc-generator`,
+which needs `openpyxl`, and LibreOffice if the script is to print the results.
 
 ## Calculator flags
 

@@ -1,0 +1,10 @@
+occupancy,portion_printed,pct
+Dwelling units,First 3000 at,100
+Dwelling units,"From 3001 to 120,000 at",35
+Dwelling units,"Remainder over 120,000 at",25
+"Hotels and motels, including apartment houses without provision for cooking by tenants","First 20,000 or less at",60
+"Hotels and motels, including apartment houses without provision for cooking by tenants","From 20,001 to 100,000 at",50
+"Hotels and motels, including apartment houses without provision for cooking by tenants","Remainder over 100,000 at",35
+Warehouses (storage),"First 12,500 or less at",100
+Warehouses (storage),"Remainder over 12,500 at",50
+All others,Total volt-amperes,100

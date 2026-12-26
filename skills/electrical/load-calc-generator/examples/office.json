@@ -1,0 +1,9 @@
+{"project": "Example: office with warehouse (illustrative loads)", "voltage": 480, "phases": 3,
+ "lighting": [{"area": "Office floors", "occupancy": "Office", "sqft": 30000, "actual_va": 21000}, {"area": "Storage", "occupancy": "Warehouse", "sqft": 20000}],
+ "receptacles": [{"desc": "Office duplex", "office": true, "outlets": 180}, {"desc": "Warehouse duplex", "outlets": 30}],
+ "mechanical": [{"tag": "AHU-1", "desc": "Air handler", "size": 15, "unit": "HP"}, {"tag": "P-1/2", "desc": "Pump", "size": 5, "unit": "HP", "qty": 2},
+  {"tag": "CU-1", "desc": "Condensing unit", "size": 40, "unit": "A"}, {"tag": "EF-1", "desc": "Exhaust fan", "size": 0.5, "unit": "HP", "voltage": 120, "phases": 1},
+  {"tag": "EDH-1", "desc": "Duct heater (cooling governs)", "size": 20, "unit": "kW", "counted": false}],
+ "kitchen": [{"desc": "Break room dishwasher", "va": 1800}, {"desc": "Booster heater", "va": 6000}, {"desc": "Warmer", "va": 1500}],
+ "evse": [{"desc": "Level 2 charger", "va": 11520, "qty": 4}],
+ "other": [{"desc": "Exterior sign", "kind": "Sign"}, {"desc": "Elevator controller and cab", "va": 3000, "demand": 1}]}
